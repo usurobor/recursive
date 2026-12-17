@@ -1,0 +1,35 @@
+name: cambium-tests
+# Runs a property's held-out tests against a judge with no memory and no tools, and commits the results.
+# Start it by hand: Actions, cambium-tests, Run workflow. Needs the repository secret ANTHROPIC_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      property:
+        description: "Property directory under cambium/"
+        default: coherent
+      repeats:
+        description: "Repeats per test and arm"
+        default: "3"
+      model:
+        description: "Judge model"
+        default: claude-haiku-5-5
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Secret present
+        run: '[ -n "$ANTHROPIC_API_KEY" ] || { echo "::error::Add the repository secret ANTHROPIC_API_KEY"; exit 1; }'
+      - name: Judge
+        run: |
+          pip install --quiet pyyaml
+          out="cambium/${{ inputs.property }}/runs/tests-$(TZ=America/New_York date +%Y-%m-%d-%H%M)"
+          python3 cambium/coherent/runs/judge.py "cambium/${{ inputs.property }}/property.yaml" "cambium/${{ inputs.property }}/tests.yaml" "$out" "${{ inputs.repeats }}" "${{ inputs.model }}"
+          cat "$out/RESULTS.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "cambium-tests"; git config user.email "noreply@github.com"
+          git add "$out" && git commit -qm "Cambium: test run of ${{ inputs.property }} (${{ inputs.model }}, ${{ inputs.repeats }} repeats)" && git push
