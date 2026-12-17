@@ -28,6 +28,8 @@ A concrete system adds its own input and output on top. Coherence Dialogue is on
 - **Properties outlast models.** Skills, harnesses and orchestration are tuned to a model and lose value with each new one; a property states what must hold whoever satisfies it. The hierarchy is the durable asset, as a SQL query outlasts its execution plan.
 - **The two-verdict mechanism has already run once, by hand.** On 16 December placebo's spreadsheet case passed every part of `trial.sensitive`; Peter asked "still cheating?" — the top oracle disagreeing with the combinator. The fix added the part `intelligent`.
 
+- **Properties are executable memory.** A property is something learned that enforces itself: a lesson that runs on every tick instead of waiting to be read. Mechanization is proceduralization in the cognitive-science sense (Anderson's ACT-R: declarative knowledge becomes procedure with practice). A property keeps both halves: the oracle is the procedural part; the statement, casebook and history of changes are the declarative part, which is what lets it be questioned, evolved and collected. Garbage collection is the forgetting.
+
 ## Hello World
 
 Its own repository, later.
