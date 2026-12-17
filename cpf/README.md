@@ -2,4 +2,4 @@
 
 Drafts only. Background and open points: [method/PROPERTY-DRIVEN.md](../method/PROPERTY-DRIVEN.md). Moves to its own repository once something runs.
 
-- `coherent/` is the root property, draft 0.0.1. Proposed reading: a property that has only a statement is short for `coherent` with a = the statement and b = the thing it is about.
+- `coherent/` is the root property, draft 0.0.1. Draft 0.0.2 starts from the whole. Proposed reading: a property is a whole; its statement, the thing it is about, its oracle and any mechanism are ways it is present, checked pairwise.

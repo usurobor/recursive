@@ -1,9 +1,10 @@
-# Draft 0.0.1, 17 December 2026. Not accepted. The root property of CPF.
-statement: "{a} and {b} are the same {whole}"
+# Draft 0.0.2, 17 December 2026. Not accepted. The root property of CPF.
+# 0.0.2: starts from the whole (Peter): the whole stands as a and as b. 0.0.1 started from a and b and asked whether they were the same.
+statement: "{whole} is present as {a} and as {b}"
 why: Wherever one thing stands for another, what matters about the whole can be lost without anyone noticing.
 parameters:
-  whole: what both are taken to be
-  a: one way the whole is present
-  b: another way the whole is present
-fail_with: a counterexample, something that holds of the whole in one and not in the other
+  whole: the one thing
+  a: one way it is present
+  b: another way it is present
+fail_with: a counterexample, something of the whole that a or b contradicts or lacks where the whole requires it
 by: reader
