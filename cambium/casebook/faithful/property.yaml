@@ -6,7 +6,7 @@ why: A reader learns a property from its cases. Cases that teach something else,
 parameters:
   property: the property being taught
 by: reader
-check: Give a reader only the cases and ask what property they teach. Compare the answer with the statement.
+# How the reader checks: given only the cases, say what property they teach; compare the answer with the statement.
 cases:
   # The cases teach another thing.
   - property: coherent, "{whole} is present as {a} and as {b}"
@@ -14,7 +14,7 @@ cases:
     verdict: fail
     reason: A reader of the cases learns when a greeting was printed; the statement is about any whole.
   - property: coherent, "{whole} is present as {a} and as {b}"
-    evidence: The cases cover a money transfer, a parcel, a backup and the property itself.
+    evidence: The cases cover a money transfer, a parcel and the property itself.
     verdict: pass
     reason: What the cases share is the statement, since they share no subject.
   # The statement counted twice.

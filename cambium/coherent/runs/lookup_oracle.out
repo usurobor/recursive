@@ -1,0 +1,2 @@
+whole, a, b: ['unknown', 'unknown', 'unknown'] ; matches the cases in 0 of 6 orders
+whole, a, b, evidence: ['pass', 'fail', 'unknown'] ; matches the cases in 6 of 6 orders

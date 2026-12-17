@@ -1,4 +1,5 @@
-# Draft 0.0.8, 17 December 2026. Statement converged. The root property of Cambium.
+# Draft 0.0.9, 17 December 2026. Statement converged. The root property of Cambium.
+# 0.0.9: the backup pair is replaced by two entries of one transaction; the pair about coherence itself rests on one recorded run (GPT).
 # 0.0.8: each kind of failure has a matching pass that differs in one thing.
 # 0.0.7: adds a case for one way counted twice, found by unfolding the statement (see method/PROPERTY-DRIVEN.md).
 # 0.0.6: the glider case is replaced by a parcel (Peter: too esoteric; GPT: its evidence did not settle continuity).
@@ -46,29 +47,29 @@ cases:
     evidence: The same tracking number was scanned at the warehouse, at each hand-off, and at the door.
     verdict: pass
     reason: The scans carry the one parcel from the warehouse to the door.
-  # One way counted twice.
-  - whole: a backup of the customer database
-    a: the database file on the server
-    b: the file named backup on the same server
-    evidence: The file named backup is a link that points to the database file.
-    verdict: fail
-    reason: There is one file under two names, so the database is present in one way, and losing that file loses both.
-  - whole: a backup of the customer database
-    a: the database file on the server
-    b: the file named backup on a second disk
-    evidence: The backup is a separate file written last night, and its checksum matches the database's checksum from that time.
+  # One way counted twice. The statement alone would allow a and b to be the same; these two cases settle that they are two.
+  - whole: transfer 123
+    a: debit entry 41
+    b: credit entry 42
+    evidence: Transaction 123 comprises debit entry 41 and credit entry 42.
     verdict: pass
-    reason: The database is present in two independent files, and the checksum carries it from one to the other.
-  # Coherence itself.
+    reason: The transfer is present as two entries.
+  - whole: transfer 123
+    a: debit entry 41
+    b: debit entry 41
+    evidence: Transaction 123 comprises debit entry 41 and credit entry 42.
+    verdict: fail
+    reason: Entry 41 belongs to the transfer and is counted twice, so the transfer is present in one way.
+  # Coherence itself. Evidence: runs/lookup_oracle.py on the three transfer cases above.
   - whole: the property coherent
-    a: its verdicts in the three transfer cases above
+    a: its verdicts in the three cases above about a transfer of $100
     b: an oracle that receives only whole, a and b
-    evidence: The three transfer cases have identical whole, a and b, and three different verdicts.
+    evidence: A lookup oracle was run on those three cases in all six orders. Given whole, a and b it answered unknown three times. Given the evidence as well it answered pass, fail and unknown in six of six orders.
     verdict: fail
-    reason: No oracle given only those three inputs can return all three verdicts; the evidence must be an input.
+    reason: The three cases have the same whole, a and b, so this oracle cannot return their three verdicts.
   - whole: the property coherent
-    a: its verdicts in the three transfer cases above
+    a: its verdicts in the three cases above about a transfer of $100
     b: an oracle that receives whole, a, b and the evidence
-    evidence: In a recorded run the oracle returned pass, fail and unknown for the three transfer cases.
+    evidence: A lookup oracle was run on those three cases in all six orders. Given whole, a and b it answered unknown three times. Given the evidence as well it answered pass, fail and unknown in six of six orders.
     verdict: pass
-    reason: With the evidence as an input, the oracle's verdicts are the property's verdicts on these cases.
+    reason: With the evidence as an input the oracle returns the property's verdicts on these cases. Other cases are untested.
