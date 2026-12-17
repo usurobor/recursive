@@ -1,0 +1,5 @@
+whole: the greeting "Hello, World"
+a: the statement that the program greets its user with Hello, World
+b: what the console shows when the program runs, the line Do not print Hello, World
+verdict: fail
+counterexample: The statement has the user greeted; the console tells the user not to print the words.

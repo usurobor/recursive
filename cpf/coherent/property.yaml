@@ -1,0 +1,9 @@
+# Draft 0.0.1, 17 December 2026. Not accepted. The root property of CPF.
+statement: "{a} and {b} are the same {whole}"
+why: Wherever one thing stands for another, what matters about the whole can be lost without anyone noticing.
+parameters:
+  whole: what both are taken to be
+  a: one way the whole is present
+  b: another way the whole is present
+fail_with: a counterexample, something that holds of the whole in one and not in the other
+by: reader

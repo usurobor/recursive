@@ -1,0 +1,4 @@
+whole: the greeting "Hello, World"
+a: the program's source, which contains print("Hello, World")
+b: what the console shows when the program runs, the line Hello, World
+verdict: pass
