@@ -1,14 +1,55 @@
 # Cambium design
 
-Current state of the design, then the log of how it got there. Times are US Eastern. The reasoning trail and prior art are in [method/PROPERTY-DRIVEN.md](../method/PROPERTY-DRIVEN.md).
+Structure follows the Rust RFC template (summary, motivation, guide-level and reference-level explanation, drawbacks, rationale and alternatives, prior art, unresolved questions, future possibilities), with goals and non-goals from the Google design-doc convention and a decision log in the style of architecture decision records. Times are US Eastern.
 
-## What Cambium is
+Status: draft. The root property, the schema and the checks exist. Nothing runs yet.
 
-A system is a hierarchy of properties under one root purpose. The properties are the only thing a human maintains. Intelligence works where something new is being settled; what it settles becomes mechanism.
+## Summary
 
-Three layers: **kernel** (nothing can be subtracted), **core**, and an **app**. The first app is `hello_world`, limited to the console. Nothing enters the kernel or core until the app needed it.
+Cambium is a way to build a system as a hierarchy of properties under one root purpose. A property is a statement that can be judged, taught by cases. The properties are the only thing a human maintains. Everything else (documents, scripts, checks) is produced to satisfy them, judged against them, and removed when no property needs it. Intelligence works where something is being settled for the first time; what it settles becomes mechanism.
 
-## The root property
+## Motivation
+
+Peter's aim is an engineer's point of view on how to build agentic systems properly. Three failures in his own work set the problem.
+
+1. **Systems built as skills, agents and loops drift from their purpose.** Placebo ran eight scheduled loops from 14 to 17 December. They made about a third of the repository's commits and moved its question by one number. Each loop kept doing the job of the day it was written while the direction moved in chat; half of them maintained the other half; nothing could say which work to delete ([review](https://github.com/usurobor/placebo/blob/main/reviews/pause-2026-12-17.md)).
+2. **Knowledge held as text does not act.** On 17 December Claude drafted this project's root property four times below what the same session had established, and each time a question from Peter that carried no new information fixed it ([case](../coherence/cases/2026-12-17-cambium-casebook-drift.md)). Lessons files, runbooks and saved preferences work only if someone reads them at the right moment.
+3. **Skills and harnesses are tuned to one model.** Placebo's trials found that where a skill changed a result it mostly supplied what the scorer checks, and a study read on 17 December found the reasons behind harness edits carried to a new model better than the edited harness ([Self-Improvement Memory](https://arxiv.org/abs/2611.18856)). A statement of what must hold outlasts the model that satisfies it.
+
+What is wanted: a system where doing work improves the capacity to do future work, where the human maintains purpose and judgment, and where every piece of the system can say what it is for.
+
+## Goals
+
+- The smallest hierarchy of properties that sustains itself: it holds its properties true and gets cheaper at doing so.
+- Start from a seed (one statement) and let operation grow the rest.
+- Define Cambium in its own terms, as a compiler compiles itself.
+- Every verdict comes with evidence that is cheap to check.
+- The human's work is accepting or proposing changes to properties.
+
+## Non-goals
+
+- An agent runtime, harness or orchestration layer. Model providers build those.
+- Autonomy without a human. The human holds the root.
+- A useful first app. `hello_world` is trivial on purpose, so the system's own evolution is visible.
+- A new language or compiler. YAML, CUE, git and GitHub Actions are the substrate.
+- Novelty for any single element. See prior art.
+
+## How it is meant to work: `hello_world`
+
+Intended behaviour. None of this has run.
+
+1. **Seed.** A human writes one statement: the program greets its user with "Hello, World" on the console. No parts, no script.
+2. **First tick.** There is no `check.py`, so a reader judges. The property fails: no program exists. Intelligence writes one. A recorded run shows the console line; the reader passes it, citing the run as what carries the greeting from source to console.
+3. **Mechanism appears.** The judgment has now been made. A script that runs the program and compares the line is written as `check.py`, beside `check.md`. From here a tick costs no model call.
+4. **Something breaks.** The source is corrupted. `check.py` fails. The first remedy is mechanical: restore the last commit that passed. Intelligence is called only if that does not hold.
+5. **The check itself is wrong.** The program prints "Do not print Hello, World" and `check.py` passes it. A reader sampled as an audit disagrees. The thing has not changed; the property's articulation is inadequate. A new case, or a new part, is proposed, with the verdicts it flips as evidence. The human accepts or rejects.
+6. **What the human sees.** A short queue of proposed changes to properties, each with its evidence. Not the scripts.
+
+The claim under test: starting from step 1, the system reaches a state where its properties hold by mechanism, intelligence is called only at failures and audits, and the hierarchy it grew was written by nobody.
+
+## Reference
+
+### The root property
 
 `coherent`: **"{whole} is present as {a} and as {b}"**. The whole is the one thing; a and b are candidate ways it is present. The verdict is pass, fail or unknown.
 
@@ -22,28 +63,80 @@ The statement asserts three things, and each can fail:
 
 A pass needs evidence for all three. Evidence missing for any gives unknown.
 
-Every other property is `coherent` applied. A property is a whole; its statement, the thing it is about, its check as prose and its check as code are ways it is present.
+Every other property is `coherent` applied. A property is a whole; its statement, the thing it is about, its check as prose and its check as code are ways it is present. `casebook.faithful` is the first application: a property is present as its statement and as its cases.
 
-## A property
+### A property
 
-One type, validated by [property.cue](property.cue) on every push.
+One type, validated by [property.cue](property.cue).
 
 - **File.** `property.yaml` holds `statement`, `why`, `parameters` and `cases`.
-- **Cases teach; rules are absent.** A case is an input (one value per parameter, plus `evidence`) and an expected output (`verdict`, `reason`). Each kind of failure appears as a failing case and a passing case that differ in one input field. Cases come from several subjects, so what they share is the property.
+- **Cases.** A case is an input (one value per parameter, plus `evidence`) and an expected output (`verdict`, `reason`). Each kind of failure appears as a failing case and a passing case that differ in one input field. Cases come from several subjects.
 - **Tests.** `tests.yaml` holds held-out tests of the same shape, in subjects the cases do not use. A judge never sees them.
-- **Directory conventions.** A file is named for its role and its extension says who performs it: `check.py` is the check by script, `check.md` the same check by a reader. With neither, the default reader judges from the statement and cases. Subdirectories holding a `property.yaml` are the property's parts. The property's name is its path.
+- **Directory conventions.** A file is named for its role and its extension says who performs it: `check.py` is the check by script, `check.md` the same check by a reader. With neither, the default reader judges from the statement and cases. Subdirectories holding a `property.yaml` are the property's parts. A property's name is its path.
 - **Mechanizing** adds `check.py` and leaves `property.yaml` unchanged.
 
-## How it runs and evolves
+### Checks on every push
 
-Agreed in outline; none of it is built.
+[The workflow](../.github/workflows/cambium.yml): every property file matches the schema; a deliberately broken file is rejected; [lint.py](lint.py) confirms placeholders match parameters, every failing case has a passing case differing in one field, and no test repeats a case; a commit that changes the schema carries a `Schema-Agreed:` trailer.
 
-- **One loop.** Does the property hold; if not, make it hold; verify.
-- **Two ways to restore coherence.** Repair: hold the property, change the thing. Learning: hold the thing, change the property. A change record says which was held.
-- **Git is the log.** A change to a property carries a record of why, with evidence.
-- **Self-hosting.** Cambium is defined in its own terms; the test is whether it can produce its own mechanisms.
+### Agreed in outline, not built
 
-## Decision log, 17 December 2026
+- **One loop.** Does the property hold; if not, make it hold; verify. Evolution is the same loop applied to Cambium's own properties.
+- **Two ways to restore coherence.** Repair holds the property and changes the thing. Learning holds the thing and changes the property. A change record says which was held.
+- **Git is the log.** A change to a property carries its reason and evidence.
+- **Removal by reachability.** A mechanism or output lives while a path leads to it from the root.
+
+## Rationale and alternatives
+
+| Choice | Why | Alternative, and why not |
+|---|---|---|
+| Properties as the unit | A property says what must hold and can be judged; it survives a change of model or mechanism | Skills, agents and loops as units: they describe how, drift from why, and gave no rule for deletion in placebo |
+| One root | Something has to unify, or it is several systems in one repository | A forest of roots: easier to run, and nothing checks the lines of work fit together. Roots still compose: a root is a role |
+| `coherent` as the root, decomposed by one-as-two | It supplies its own way of finding parts, and it can be applied to itself | A list of desirable properties: where TSC began; nothing says when the list is complete |
+| The statement starts from the whole | Two things can each be the whole and differ in every other respect | "a and b are the same whole": demands sameness and composes two into one |
+| Cases, no rules | A property is taught by what passes and fails; in placebo's self-prediction trials past data moved a model where assertions did not | Stated criteria: shorter, and the drafts of 17 December show them creeping back and going unread |
+| Evidence is an input; unknown is a verdict | Three cases with identical whole, a and b have three verdicts; a recorded run shows no judge can separate them without the evidence | Two verdicts: forces a guess where identity is not established |
+| Who settles a property is read from its directory | Mechanizing should not edit the property; convention over documentation | `by` and `script` fields, as in placebo: the property changes whenever its mechanism does |
+| Git, YAML, CUE, Actions | Already there, already trusted; git gives history, identity by hash and recovery | A purpose-built runtime: cnos went that way and stalled on making the mechanical cells work |
+
+## Drawbacks and risks
+
+- **This has the shape of TSC and cnos:** a self-defining framework with a triad at its root, designed before an app runs. The guard is app-first: nothing enters the kernel until `hello_world` needed it.
+- **The three kinds of failure were derived after the cases existed.** The derivation predicted one new kind. Its test is a real incoherence that fits none of the three.
+- **That cases teach better than rules is a design principle, not a result.** Placebo's first casebook trial was inconclusive.
+- **Producing things from properties is untested.** The evidence so far supports properties as verifiers.
+- **The default reader is a language model.** Its verdicts vary; a mechanized check cannot see its own false passes. Audits by sampling are planned, not designed.
+- **Mechanisms have a cost.** Learned rules slowed earlier systems (the utility problem in Soar). Model calls falling to zero needs a counterweight.
+- **Inquiry while everything passes can become busywork,** which is what paused placebo's loops.
+- **One author.** The cases and tests were written by the same sessions that will be judged on them.
+
+## Success and stop conditions
+
+Iteration 1 succeeds when: `hello_world` runs on the console from its seed; a `check.py` exists that no human wrote; model calls per tick fall after it appears; and a judge given `coherent`'s cases matches its held-out tests more often than a judge given the statement alone.
+
+Stop condition: not yet written. Owner: Peter. It states what result would make us drop Cambium, before the build.
+
+## Prior art
+
+Every element exists; the combination and the evolution of the hierarchy at run time are what Cambium adds. Table, links and what is borrowed from each: [method/PROPERTY-DRIVEN.md](../method/PROPERTY-DRIVEN.md). Closest: goal refinement in KAOS, assurance cases in GSN, reconciliation in Kubernetes, chunking in Soar, spec-as-source development, DSPy.
+
+## Unresolved questions
+
+1. `coherent` 0.0.9 and `casebook.faithful` 0.0.1: accept or reject.
+2. Cambium's own seed. GPT proposed six parts; Claude proposed one statement with no parts. Not ruled on.
+3. The change record for a property: its fields, and enforcing it by commit trailer.
+4. A `next` branch that reaches `main` only when checks pass.
+5. When a reader's check gives way to sampling; who may change the root; a stopping rule for inquiry.
+6. Where reification (the whole kept as a third thing beside a and b) falls among the three kinds.
+7. What the kernel is, exactly. Earned so far by the app: a runner that records a run.
+
+## Future possibilities
+
+- A queue that takes a case from a conversation and runs it in placebo ([backlog](../BACKLOG.md)), as a second app.
+- Dialogue between models with accept or reject from the human, as the interface to a Cambium system.
+- Placebo composed under a larger root.
+
+## Appendix A: decision log, 17 December 2026
 
 | Time | Decision | Why | By |
 |---|---|---|---|
@@ -65,7 +158,7 @@ Agreed in outline; none of it is built.
 | 3:59 PM | `check.md` and `check.py` | Knowing what a file is; name for role, extension for performer | Peter |
 | 4:01 PM | Held-out tests that are not copies of the cases | A casebook is tested on what it has not shown | Peter |
 
-## Rejected, with reasons
+## Appendix B: rejected, with reasons
 
 | What | Why |
 |---|---|
@@ -77,14 +170,3 @@ Agreed in outline; none of it is built.
 | The backup pair | Changed two fields; a database is doubtfully a way its backup is present |
 | `prompt.md` | Names a technique, says nothing of the file's role |
 | Any `.md` file as prose for the reader | Claude misread sarcasm as agreement and committed it; reverted the same hour |
-
-## Open
-
-1. `coherent` 0.0.9: accept or reject.
-2. `casebook.faithful` 0.0.1 (coherent applied to a property's statement and cases): accept or reject.
-3. A `next` branch that only reaches `main` when checks pass, so a bad commit is refused and not just marked.
-4. The framework's own seed. GPT proposed six parts; Claude proposed one statement with no parts. Not ruled on.
-5. The change record for a property: its fields, and enforcing it by trailer.
-6. When a reader's check gives way to sampling; who may change the root; a stopping rule for inquiry that runs while everything passes.
-7. Reification (the whole kept as a third thing beside a and b) has no place in the three kinds.
-8. First results of the tests in `coherent/tests.yaml`.
