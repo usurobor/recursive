@@ -30,6 +30,8 @@ A concrete system adds its own input and output on top. Coherence Dialogue is on
 
 - **Properties are executable memory.** A property is something learned that enforces itself: a lesson that runs on every tick instead of waiting to be read. Mechanization is proceduralization in the cognitive-science sense (Anderson's ACT-R: declarative knowledge becomes procedure with practice). A property keeps both halves: the oracle is the procedural part; the statement, casebook and history of changes are the declarative part, which is what lets it be questioned, evolved and collected. Garbage collection is the forgetting.
 
+- **Every change to the memory carries its record.** Adding or changing a property keeps an entry with explanation, receipt and evidence; to be worked out. Starting points: the commit is the entry (git already keeps the diff, author and time; trailers carry the rest, as placebo's rule 12 `Property:` trailer does). Candidate fields: the triggering case (the disagreement that prompted it), the reason, the authority that accepted it, a prediction of which casebook verdicts will flip, and the observed verdict diff from running the old and new oracle over the casebook. The verdict diff is the receipt: mechanical, and cheap to check. Prior art: SIM's attempt records (rationale, predicted and observed outcomes, provenance), architecture decision records, reversible database migrations. The rule for a good record is itself a property, and evolves like any other.
+
 ## Hello World
 
 Its own repository, later.
