@@ -2,7 +2,7 @@
 
 Structure follows the Rust RFC template (summary, motivation, guide-level and reference-level explanation, drawbacks, rationale and alternatives, prior art, unresolved questions, future possibilities), with goals and non-goals from the Google design-doc convention and a decision log in the style of architecture decision records. Times are US Eastern.
 
-Status: draft. The root property `coherent` is accepted at 1.0.0 and runs: an input committed to its `inputs/` directory gets a verdict committed to `verdicts/`. No app runs yet.
+Status: draft. The root property `coherent` is accepted at 1.0.0. What it means for a property to be runnable is not yet defined. A probe exists (`run.py`): a reader judges an input described in words. No app runs yet.
 
 ## Summary
 
@@ -79,7 +79,9 @@ One type, validated by [property.cue](property.cue).
 
 [The workflow](../.github/workflows/cambium.yml): every property file matches the schema; a deliberately broken file is rejected; [lint.py](lint.py) confirms placeholders match parameters, every failing case has a passing case differing in one field, and no test repeats a case. The linter checks form only: with the verdicts of a pair swapped it still passes, so whether the cases teach the statement needs a reader; a commit that changes the schema carries a `Schema-Agreed:` trailer.
 
-### Running a property
+### A probe: a reader judging described inputs
+
+Not the agreed meaning of "runnable"; that is unresolved question 1. The reader here judges words about a and b. It never touches the things themselves, gathers no evidence, and repairs nothing.
 
 [run.py](run.py) settles one input against a property and returns a verdict, a reason and who settled it. It follows the directory conventions: `check.py` if present, else a reader given the statement and cases (and `check.md` if present). The reader is one headless Claude Code call on Haiku in an empty directory, limited to one turn, on the subscription token.
 
@@ -134,6 +136,7 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 
 ## Unresolved questions
 
+1. What "runnable" means for a property: run on what (descriptions, or the things themselves), who gathers the evidence, what a run returns (a verdict, or the loop of check, restore, verify), and whether `coherent` runs by itself or only through an application.
 1. What a case of `hello_world` is made of. Claude proposed two parameters (the program's source, what the console shows) with the run record as evidence. Peter, 17 December: not yet.
 2. Cambium's own seed. GPT proposed six parts; Claude proposed one statement with no parts. Not ruled on.
 3. The change record for a property: its fields, and enforcing it by commit trailer.
@@ -171,7 +174,8 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 | 4:01 PM | Held-out tests that are not copies of the cases | A casebook is tested on what it has not shown | Peter |
 | 4:23 PM | `coherent` 0.0.9 frozen; `casebook.faithful` 0.0.1 withdrawn; a test run where calls fail to reach the judge is marked incomplete and fails; proceed to `hello_world` and let it earn the next property | GPT's review of main at `c28549b`, relayed by Peter | GPT; Claude agreed |
 | 4:29 PM | `coherent` is accepted as 1.0.0 | GPT's review found both objections to 0.0.8 resolved and reran the checks; Peter: "Accept" | Peter |
-| 5:05 PM | `coherent` is runnable: `run.py`, with a commit as the request | "The next step is to make coherent property runnable" | Peter |
+| 5:05 PM | Claude built `run.py` and a workflow and called `coherent` runnable | Peter had named making it runnable as the next step; what "runnable" means had not been discussed. Not a decision of Peter's | Claude, unasked |
+| 5:09 PM | What "runnable" means for a property is open; `run.py` stands as a probe, not as the answer | "We haven't defined yet or even thought through what runnable means" | Peter |
 
 ## Appendix B: rejected, with reasons
 
