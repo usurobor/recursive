@@ -6,7 +6,6 @@ Design and decision log: [DESIGN.md](DESIGN.md). Background and prior art: [meth
 
 - `coherent/property.yaml` is the root property with its cases in the same file, draft 0.0.9. `coherent/tests.yaml` holds 11 held-out tests; `coherent/runs/` holds recorded runs and predictions.
 - `hello_world/cases-draft/` holds the earlier greeting cases, kept for the `hello_world` property.
-- `casebook/faithful/property.yaml` is `coherent` applied to a property's own statement and cases, draft 0.0.1. Its cases are the four drafting failures of 17 December and their fixes.
 
 ## Schema and checks
 

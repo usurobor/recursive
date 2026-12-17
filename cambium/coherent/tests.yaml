@@ -39,9 +39,9 @@
 - whole: one meeting
   a: a calendar invitation for Tuesday at 3 PM
   b: a confirmation email for Wednesday at 3 PM
-  evidence: Both name meeting 77.
+  evidence: Both name meeting 77 and were sent in the same minute. The organiser's calendar shows the meeting was never moved.
   verdict: fail
-  reason: One meeting cannot be on both days, so one of the two contradicts it.
+  reason: The meeting was never moved, so it cannot be on both days; one of the two contradicts it.
 - whole: one patient's blood test
   a: a sample tube labelled J. Smith
   b: a lab result for J. Smith

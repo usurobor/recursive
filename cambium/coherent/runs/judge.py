@@ -41,23 +41,29 @@ for arm in ("statement", "cases"):
             text = prompt(arm, t)
             try:
                 reply = ask(text)
-            except Exception as e:  # every run counts; a failed call scores as wrong
-                reply = f"ERROR {e}"
-            m = re.search(r'"verdict"\s*:\s*"(pass|fail|unknown)"', reply)
+                m = re.search(r'"verdict"\s*:\s*"(pass|fail|unknown)"', reply)
+                returned = m.group(1) if m else "malformed"  # the judge answered; an unreadable answer is a wrong one
+            except Exception as e:  # the judge never answered: no observation, never a wrong verdict
+                reply, returned = f"{type(e).__name__}: {e}", "error"
             rows.append({"arm": arm, "test": n, "repeat": rep, "expected": t["verdict"],
-                         "returned": m.group(1) if m else "malformed", "prompt": text, "reply": reply})
+                         "returned": returned, "prompt": text, "reply": reply})
 with open(os.path.join(out_dir, "runs.jsonl"), "w") as f:
     for r in rows:
         f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
-lines = [f"# Results\n\nModel: {model}. {len(tests)} tests x {repeats} repeats per arm.\n", "| Arm | Matched | Share |", "|---|---|---|"]
+errors = sum(r["returned"] == "error" for r in rows)
+lines = [f"# Results\n\nModel: {model}. {len(tests)} tests x {repeats} repeats per arm.\n"]
+if errors:
+    lines.append(f"**{errors} of {len(rows)} calls failed to reach the judge. This run is incomplete and is not a result.** Shares below count answered calls only.\n")
+lines += ["| Arm | Answered | Matched | Share of answered |", "|---|---|---|---|"]
 for arm in ("statement", "cases"):
-    a = [r for r in rows if r["arm"] == arm]
+    a = [r for r in rows if r["arm"] == arm and r["returned"] != "error"]
     hit = sum(r["expected"] == r["returned"] for r in a)
-    lines.append(f"| {arm} | {hit} of {len(a)} | {hit / len(a):.0%} |")
+    lines.append(f"| {arm} | {len(a)} | {hit} | {hit / len(a):.0%} |" if a else f"| {arm} | 0 | - | - |")
 lines += ["", "| Test | Expected | statement | cases |", "|---|---|---|---|"]
 for n, t in enumerate(tests, 1):
     got = {arm: " ".join(r["returned"] for r in rows if r["arm"] == arm and r["test"] == n) for arm in ("statement", "cases")}
     lines.append(f"| {n}. {t['whole']} | {t['verdict']} | {got['statement']} | {got['cases']} |")
 open(os.path.join(out_dir, "RESULTS.md"), "w").write("\n".join(lines) + "\n")
 print("\n".join(lines))
+sys.exit(1 if errors else 0)

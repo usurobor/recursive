@@ -63,7 +63,7 @@ The statement asserts three things, and each can fail:
 
 A pass needs evidence for all three. Evidence missing for any gives unknown.
 
-Every other property is `coherent` applied. A property is a whole; its statement, the thing it is about, its check as prose and its check as code are ways it is present. `casebook.faithful` is the first application: a property is present as its statement and as its cases.
+Every other property is `coherent` applied. A property is a whole; its statement, the thing it is about, its check as prose and its check as code are ways it is present. The first attempt at an application, `casebook.faithful` (a property is present as its statement and as its cases), was rejected on 17 December; see Appendix B.
 
 ### A property
 
@@ -77,7 +77,7 @@ One type, validated by [property.cue](property.cue).
 
 ### Checks on every push
 
-[The workflow](../.github/workflows/cambium.yml): every property file matches the schema; a deliberately broken file is rejected; [lint.py](lint.py) confirms placeholders match parameters, every failing case has a passing case differing in one field, and no test repeats a case; a commit that changes the schema carries a `Schema-Agreed:` trailer.
+[The workflow](../.github/workflows/cambium.yml): every property file matches the schema; a deliberately broken file is rejected; [lint.py](lint.py) confirms placeholders match parameters, every failing case has a passing case differing in one field, and no test repeats a case. The linter checks form only: with the verdicts of a pair swapped it still passes, so whether the cases teach the statement needs a reader; a commit that changes the schema carries a `Schema-Agreed:` trailer.
 
 ### Agreed in outline, not built
 
@@ -122,7 +122,7 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 
 ## Unresolved questions
 
-1. `coherent` 0.0.9 and `casebook.faithful` 0.0.1: accept or reject.
+1. `coherent` 0.0.9: GPT's review says converge and freeze until operation teaches something new. Peter's own acceptance is not yet recorded.
 2. Cambium's own seed. GPT proposed six parts; Claude proposed one statement with no parts. Not ruled on.
 3. The change record for a property: its fields, and enforcing it by commit trailer.
 4. A `next` branch that reaches `main` only when checks pass.
@@ -157,6 +157,7 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 | 3:53 PM | `by` and `script` leave the schema; who settles a property is read from its directory | Convention over documentation | Peter |
 | 3:59 PM | `check.md` and `check.py` | Knowing what a file is; name for role, extension for performer | Peter |
 | 4:01 PM | Held-out tests that are not copies of the cases | A casebook is tested on what it has not shown | Peter |
+| 4:23 PM | `coherent` 0.0.9 frozen; `casebook.faithful` 0.0.1 withdrawn; a test run where calls fail to reach the judge is marked incomplete and fails; proceed to `hello_world` and let it earn the next property | GPT's review of main at `c28549b`, relayed by Peter | GPT; Claude agreed |
 
 ## Appendix B: rejected, with reasons
 
@@ -170,3 +171,4 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 | The backup pair | Changed two fields; a database is doubtfully a way its backup is present |
 | `prompt.md` | Names a technique, says nothing of the file's role |
 | Any `.md` file as prose for the reader | Claude misread sarcasm as agreement and committed it; reverted the same hour |
+| `casebook.faithful` 0.0.1 | All eight cases were about `coherent`, the fault its own first case names. Each failure matched every pass, since the whole difference sat in `evidence`. Its cases described the casebook's structure, where the property asks whether statement and cases present the same property. The case to start a second attempt from: two casebooks of identical structure, one with a pair's verdicts and reasons swapped, which the linter passes and which teach opposite things (GPT) |
