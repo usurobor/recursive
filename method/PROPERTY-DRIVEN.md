@@ -32,9 +32,9 @@ A concrete system adds its own input and output on top. Coherence Dialogue is on
 
 - **Every change to the memory carries its record.** Adding or changing a property keeps an entry with explanation, receipt and evidence; to be worked out. Starting points: the commit is the entry (git already keeps the diff, author and time; trailers carry the rest, as placebo's rule 12 `Property:` trailer does). Candidate fields: the triggering case (the disagreement that prompted it), the reason, the authority that accepted it, a prediction of which casebook verdicts will flip, and the observed verdict diff from running the old and new oracle over the casebook. The verdict diff is the receipt: mechanical, and cheap to check. Prior art: SIM's attempt records (rationale, predicted and observed outcomes, provenance), architecture decision records, reversible database migrations. The rule for a good record is itself a property, and evolves like any other. That property ("changed") is enforced mechanically: a required check fails any commit that touches a property without the record's trailers, and runs the old and new oracle to produce the verdict diff. Placebo already has the pattern: its workflow fails a commit that changes a `.cue` schema without a `Schema-Agreed:` line. "Changed" governs its own changes too; only the commit that creates it is exempt, as the base case.
 
-## CPF: coherence as the root (17 December, in iteration)
+## Cambium: coherence as the root (17 December, in iteration)
 
-Working name: CPF, coherent property framework. Defined within itself. Three layers: kernel (nothing can be subtracted), core, app (`hello_world`).
+Name: Cambium (settled 17 December; earlier working name CPF, coherent property framework). Drafts live in [cambium/](../cambium/). Defined within itself. Three layers: kernel (nothing can be subtracted), core, app (`hello_world`).
 
 **Root property.** `coherent`: the identity of the whole is preserved across its different articulations. Unfolding it at any node answers three questions: what is the whole, along which dimension does it articulate, what are its two opposing articulations. The oracle asks what would show the identity has been lost. Coherence is both the property to satisfy and the principle of decomposition; no separate decomposition principle is needed. This replaces the earlier start, which decomposed coherence into a list of desirable properties.
 
@@ -81,7 +81,7 @@ Claude's additions, proposed:
 1. *App first.* Nothing enters the kernel or core until `hello_world` needed it. The framework is extracted from the running app. (TSC formalized before a case ran; cnos got lost making the mechanical cells work.)
 2. *An articulation earns its place by yielding an oracle or changing a decision.* (Peter's 16 November rule for any new perspective.)
 3. *Complexity trip-wire.* When a formulation needs more clauses, step back and question it. (The 18 November rule from the ICW runs.) Candidate check: a size budget on the kernel.
-4. *A stop condition written before the build.* What result would make us drop CPF.
+4. *A stop condition written before the build.* What result would make us drop Cambium.
 
 ## Hello World
 

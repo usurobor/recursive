@@ -1,4 +1,4 @@
-# Draft 0.0.2, 17 December 2026. Not accepted. The root property of CPF.
+# Draft 0.0.2, 17 December 2026. Not accepted. The root property of Cambium.
 # 0.0.2: starts from the whole (Peter): the whole stands as a and as b. 0.0.1 started from a and b and asked whether they were the same.
 statement: "{whole} is present as {a} and as {b}"
 why: Wherever one thing stands for another, what matters about the whole can be lost without anyone noticing.

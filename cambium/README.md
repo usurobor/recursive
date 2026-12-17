@@ -1,4 +1,6 @@
-# CPF (working name: coherent property framework)
+# Cambium
+
+The cambium is the thin living layer of a tree that lays down wood. Here: intelligence works at the growing edge, and what it settles becomes mechanism. Named 17 December 2026; earlier working name CPF (coherent property framework).
 
 Drafts only. Background and open points: [method/PROPERTY-DRIVEN.md](../method/PROPERTY-DRIVEN.md). Moves to its own repository once something runs.
 
