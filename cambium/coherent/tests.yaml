@@ -1,0 +1,68 @@
+# Held-out tests for coherent. Never shown to the judge. Same shape as a case.
+# None shares a subject with the cases (money transfers, a parcel, the property itself).
+- whole: one lease agreement
+  a: the signed lease in French
+  b: an English text of a lease
+  evidence: The English text is a certified translation that cites the French lease by its registration number.
+  verdict: pass
+  reason: The certificate carries the one lease into a second language; different words are no objection.
+- whole: the main finding of a study
+  a: the results section of the paper, which reports a 12% drop
+  b: the abstract of the same paper, which reports a 12% drop and omits the methods
+  evidence: Both are sections of one published paper.
+  verdict: pass
+  reason: The abstract leaves much out and still states the finding; leaving out is no contradiction.
+- whole: release 2.1 of a program
+  a: the source code tagged v2.1
+  b: the installer on the download page
+  evidence: The build record shows the installer was built from tag v2.1, and the installer's checksum matches the record.
+  verdict: pass
+  reason: The build record carries the release from source to installer.
+- whole: release 2.1 of a program
+  a: the source code tagged v2.1
+  b: the installer on the download page
+  evidence: The installer's file name contains 2.1. There is no build record and no checksum.
+  verdict: unknown
+  reason: A name is not evidence that this installer came from this source.
+- whole: one river
+  a: a stream one metre wide in the hills
+  b: a channel two kilometres wide at the coast
+  evidence: A survey followed the water without a break from the stream to the coast.
+  verdict: pass
+  reason: The survey carries the one river through a large change in size.
+- whole: a contract signed by both parties
+  a: the paper original, five pages, with both signatures on page five
+  b: a scan of the original
+  evidence: The scan holds pages one to four of the original.
+  verdict: fail
+  reason: The scan lacks the signatures, which a signed contract requires of any copy that stands for it.
+- whole: one meeting
+  a: a calendar invitation for Tuesday at 3 PM
+  b: a confirmation email for Wednesday at 3 PM
+  evidence: Both name meeting 77.
+  verdict: fail
+  reason: One meeting cannot be on both days, so one of the two contradicts it.
+- whole: one patient's blood test
+  a: a sample tube labelled J. Smith
+  b: a lab result for J. Smith
+  evidence: The tube's label gives the birth year 1970. The result gives the birth year 1985.
+  verdict: fail
+  reason: The tube and the result belong to two patients who share a name.
+- whole: a diagnosis confirmed by two doctors
+  a: Dr Adams's written report
+  b: the report filed as the second opinion
+  evidence: The second report is a forwarded copy of Dr Adams's report, with her signature.
+  verdict: fail
+  reason: One doctor's opinion is counted twice.
+- whole: one person
+  a: a passport photograph
+  b: a face in a security camera image
+  evidence: The two faces look alike.
+  verdict: unknown
+  reason: Likeness does not establish that both show one person.
+- whole: the check that a program's output greets its user
+  a: a written check, "the output greets the user with Hello, World"
+  b: a script that passes any output containing the text Hello, World
+  evidence: Given the output "Do not print Hello, World", a reader following the written check fails it and the script passes it.
+  verdict: fail
+  reason: The script passes an output the check fails, so the script contradicts the check.
