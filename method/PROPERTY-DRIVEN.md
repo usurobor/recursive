@@ -76,6 +76,16 @@ Claude's additions, proposed:
 
 - *Follow the substitutions (GPT, 17 December).* A dimension becomes relevant wherever one articulation is used to stand for another: a score for success, a statement for intent, a script for a judgment, a successor for its predecessor. Each is an implicit identity claim and a candidate coherence property, and the system produces them by operating. Also from that round: a mechanism embodies one articulation of a judgment and can fail in both directions; if intelligence returns only when a mechanical check fails, the system cannot find its own false positives; the round trip holds up to equivalence under the property and needs independent grounding; the kernel has a second articulation, system ⟨ boundary ⟩ environment. GPT reports placebo's `framework.composable.closed` scorer accepting a correct verdict with an irrelevant quote, 2 of 2 (not re-run here).
 
+**Kinds of incoherence, unfolded from the statement (17 December, proposed).** "{whole} is present as {a} and as {b}" asserts three things, and each can fail:
+
+| The statement asserts | It fails when | Peter's 3 December name | Case in `coherent` |
+|---|---|---|---|
+| One: a single whole | a and b present different wholes | split | transfer, two other payments |
+| Two: two ways of being present | a and b are one way counted twice, or the whole is equated with one of them | collapse (freeze is collapse onto one moment) | backup that is a link |
+| As: each is a way the whole is present | a or b exceeds the whole (contradicts it) or falls short of it (lacks what it requires) | — | refund (exceeds); oracle without evidence (falls short) |
+
+A pass needs evidence for all three; with evidence missing for any, the verdict is unknown. Reification (the whole kept as a third thing beside a and b) is not yet placed. The test of this table is a real incoherence that fits none of the three rows.
+
 **Guards from TSC and cnos** (proposed 17 December; each to become an enforced check in the `hello_world` repo, since a lesson counts once it runs):
 
 1. *App first.* Nothing enters the kernel or core until `hello_world` needed it. The framework is extracted from the running app. (TSC formalized before a case ran; cnos got lost making the mechanical cells work.)

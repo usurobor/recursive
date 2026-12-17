@@ -1,4 +1,5 @@
-# Draft 0.0.6, 17 December 2026. Statement converged. The root property of Cambium.
+# Draft 0.0.7, 17 December 2026. Statement converged. The root property of Cambium.
+# 0.0.7: adds a case for one way counted twice, found by unfolding the statement (see method/PROPERTY-DRIVEN.md).
 # 0.0.6: the glider case is replaced by a parcel (Peter: too esoteric; GPT: its evidence did not settle continuity).
 # 0.0.5: cases live in this file and teach coherence across domains. A case is an input (whole, a, b, evidence)
 # and an expected output (verdict, reason). Evidence is given to the oracle; verdict and reason are not.
@@ -44,6 +45,13 @@ cases:
     evidence: The same tracking number was scanned at the warehouse, at each hand-off, and at the door.
     verdict: pass
     reason: The scans carry the one parcel from the warehouse to the door.
+  # One way counted twice.
+  - whole: a backup of the customer database
+    a: the database file on the server
+    b: the file named backup on the same server
+    evidence: The file named backup is a link that points to the database file.
+    verdict: fail
+    reason: There is one file under two names, so the database is present in one way, and losing that file loses both.
   # Coherence itself.
   - whole: the property coherent
     a: its verdicts in the three transfer cases above
