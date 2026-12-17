@@ -2,7 +2,7 @@
 
 1. Every placeholder in the statement is a declared parameter, and every parameter is used.
 2. Every failing case has a passing case that differs from it in exactly one input field.
-Usage: python3 cambium/check.py cambium/coherent/property.yaml [more files]
+Usage: python3 cambium/lint.py cambium/coherent/property.yaml [more files]
 """
 import re, sys, yaml
 

@@ -12,7 +12,6 @@ parameters:
   whole: the one thing
   a: a candidate way it is present
   b: another candidate way it is present
-by: reader
 cases:
   # Same whole, a and b; the evidence varies.
   - whole: a transfer of $100 from Alice to Bob

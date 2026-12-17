@@ -4,14 +4,15 @@
 // and the workflow fails a commit that changes a .cue file under cambium/ without it.
 // Validate:  cue vet -c -d '#Property' cambium/property.cue cambium/<path>/property.yaml
 //
-// Follows placebo's #Property (statement, why, by, script) and adds parameters and the cases.
-// A property's name is its path. Whether it has parts is read from the directories beneath it.
+// Follows placebo's #Property (statement, why) and adds parameters and the cases.
+// Read from the directory, never written in the file:
+//   the property's name is its path;
+//   its parts are the properties in the directories beneath it;
+//   what settles it: check.py beside this file if there is one, else prompt.md if there is one, else the default reader given the statement.
 
 #Property: {
 	statement: string & !="" // one positive sentence; the only thing a reader is asked
 	why:       string & !="" // what goes wrong without it
-	by:        "reader" | "script"
-	script?:   string & !="" // path of the script that settles it, when by is script
 
 	// What the statement's {placeholders} stand for.
 	parameters: [=~"^[a-z][a-z_]*$"]: string & !=""

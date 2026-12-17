@@ -10,6 +10,6 @@ Drafts only. Background and open points: [method/PROPERTY-DRIVEN.md](../method/P
 
 ## Schema and checks
 
-[property.cue](property.cue) is the one schema. [The workflow](../.github/workflows/cambium.yml) runs on every push that touches `cambium/`: each `property.yaml` must match the schema, a deliberately broken file must be rejected, [check.py](check.py) confirms placeholders match parameters and every failing case has a passing case differing in one input field, and a commit that changes the schema must carry a `Schema-Agreed:` trailer.
+[property.cue](property.cue) is the one schema. [The workflow](../.github/workflows/cambium.yml) runs on every push that touches `cambium/`: each `property.yaml` must match the schema, a deliberately broken file must be rejected, [lint.py](lint.py) confirms placeholders match parameters and every failing case has a passing case differing in one input field, and a commit that changes the schema must carry a `Schema-Agreed:` trailer.
 
-The schema follows placebo's `#Property` (statement, why, by, script) and adds `parameters` and inline `cases`. A case holds one value per parameter plus `evidence`, `verdict` (pass, fail or unknown) and `reason`.
+The schema follows placebo's `#Property` (statement, why) and adds `parameters` and inline `cases`. A case holds one value per parameter plus `evidence`, `verdict` (pass, fail or unknown) and `reason`.

@@ -5,7 +5,6 @@ statement: "{property} is present as its statement and as its cases"
 why: A reader learns a property from its cases. Cases that teach something else, or less, pass for the property unnoticed.
 parameters:
   property: the property being taught
-by: reader
 # How the reader checks: given only the cases, say what property they teach; compare the answer with the statement.
 cases:
   # The cases teach another thing.

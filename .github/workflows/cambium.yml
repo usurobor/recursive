@@ -28,7 +28,7 @@ jobs:
       - name: Placeholders and pairs
         run: |
           pip install --quiet pyyaml
-          python3 cambium/check.py $(find cambium -name property.yaml)
+          python3 cambium/lint.py $(find cambium -name property.yaml)
       - name: Schema changes carry agreement
         run: |
           status=0

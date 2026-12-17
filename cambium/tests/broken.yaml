@@ -1,7 +1,6 @@
 # Must be rejected by the schema: the case carries a field that is not a parameter, and lacks its reason.
 statement: "{thing} is fine"
 why: Used to prove the schema rejects a bad file.
-by: reader
 parameters:
   thing: the thing
 cases:
