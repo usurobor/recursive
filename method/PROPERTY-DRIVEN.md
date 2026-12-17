@@ -42,6 +42,24 @@ Every element exists. The combination, and the run-time evolution of the hierarc
 | Declarative LM calls, compiled, with assertions | [DSPy](https://arxiv.org/abs/2310.03714) and [DSPy Assertions](https://arxiv.org/pdf/2312.13382) | Signatures say what, a compiler finds how; assertions retry and self-refine | Closest LLM framework; its signatures are typed I/O, here the unit is a verifiable property with a casebook |
 | Memory of why, not just what | [Self-Improvement Memory](https://arxiv.org/abs/2611.18856), Google 2026 | Carrying edit rationale and predicted-vs-observed outcomes transfers better than carrying the evolved harness | Supports keeping the hierarchy's evolution history (rejections with reasons) as part of the system |
 
+## What to borrow
+
+For Hello World:
+
+1. **Verdict cache (record and replay, as in LLM-as-Code's pinned call sites).** Key each oracle verdict by the hash of what it judged. An unchanged input never calls the model again. The first mechanization comes free.
+2. **Level-triggered reconciliation (Kubernetes).** Each tick compares current state to the property and acts on the gap, never on events. Idempotent by construction, so a missed tick costs nothing.
+3. **Retry with the failure fed back (DSPy Assertions).** The model step of recovery receives the failing check and its message, and retries a bounded number of times before escalating.
+4. **Passing runs become cases (DSPy bootstrapping).** Every pass the top oracle confirms is stored as a pass case. The casebook grows from operation.
+
+For the hierarchy, later:
+
+5. **Requirement or expectation (KAOS).** A property the system controls gets repaired; a property about the environment (GitHub is up, a source still exists) can only be monitored and escalates on failure.
+6. **Obstacle analysis (KAOS).** For each property, generate what would make it fail, before operation finds it. Each obstacle is a candidate part or test.
+7. **Strategy and undeveloped (GSN).** Each composite records why its parts are believed to cover it; the top oracle's disagreements argue against that record. A property with no parts or oracle yet is marked undeveloped.
+8. **Ownership garbage collection (Kubernetes owner references).** Each artifact names the property that owns it; deleting a property cascades to what it owned. Reachability GC with a ready mechanism.
+9. **The utility problem (Soar chunking, Minton's explanation-based learning).** Learned rules can slow a system as they accumulate. Every mechanism records how often it fires and what it saves; low-utility ones are collected. Mechanization has a cost and gets GC too.
+10. **Impasse types (Soar).** Classify why intelligence was needed — no applicable check, conflicting checks, check failed to repair. The class says which kind of part to add.
+
 ## Open questions
 
 1. When does a top oracle move from always-on to sampled: a fixed count of agreements or a statistical bound?
