@@ -1,4 +1,5 @@
-# Draft 0.0.5, 17 December 2026. Statement converged. The root property of Cambium.
+# Draft 0.0.6, 17 December 2026. Statement converged. The root property of Cambium.
+# 0.0.6: the glider case is replaced by a parcel (Peter: too esoteric; GPT: its evidence did not settle continuity).
 # 0.0.5: cases live in this file and teach coherence across domains. A case is an input (whole, a, b, evidence)
 # and an expected output (verdict, reason). Evidence is given to the oracle; verdict and reason are not.
 # Held-out tests go in tests.yaml beside this file.
@@ -37,12 +38,12 @@ cases:
     verdict: fail
     reason: The entries move money from Alice to Bob; a refund from Bob to Alice requires the opposite.
   # Another domain: one thing followed through change.
-  - whole: one glider on a Game of Life board
-    a: five live cells in the glider shape at generation 0
-    b: five live cells in the glider shape one cell down and right at generation 4
-    evidence: Generations 0 to 4 of the board are recorded, and each follows from the one before by the rules.
+  - whole: one parcel sent from a warehouse to a customer
+    a: a box that left the warehouse on Monday
+    b: a box that arrived at the customer's door on Wednesday
+    evidence: The same tracking number was scanned at the warehouse, at each hand-off, and at the door.
     verdict: pass
-    reason: The recorded steps carry the one glider from the first position to the second.
+    reason: The scans carry the one parcel from the warehouse to the door.
   # Coherence itself.
   - whole: the property coherent
     a: its verdicts in the three transfer cases above
