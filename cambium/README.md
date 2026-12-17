@@ -8,12 +8,8 @@ Drafts only. Background and open points: [method/PROPERTY-DRIVEN.md](../method/P
 - `hello_world/cases-draft/` holds the earlier greeting cases, kept for the `hello_world` property.
 - `casebook/faithful/property.yaml` is `coherent` applied to a property's own statement and cases, draft 0.0.1. Its cases are the four drafting failures of 17 December and their fixes.
 
-## Against placebo's schema (checked 17 December)
+## Schema and checks
 
-Placebo's `#Property` in `properties/library.cue` allows `statement`, `why`, `by` and, for a script, `script`. These drafts keep those four and differ in three ways, none yet agreed as schema:
+[property.cue](property.cue) is the one schema. [The workflow](../.github/workflows/cambium.yml) runs on every push that touches `cambium/`: each `property.yaml` must match the schema, a deliberately broken file must be rejected, [check.py](check.py) confirms placeholders match parameters and every failing case has a passing case differing in one input field, and a commit that changes the schema must carry a `Schema-Agreed:` trailer.
 
-1. `parameters`: placebo's properties take none.
-2. `cases` inside the property file: placebo keeps cases in a `cases/` directory beside it.
-3. The case: placebo's `#Case` is `subject, kind, article, verdict (pass or fail), mechanism, receipt`. Here a case is the property's parameters plus `evidence`, `verdict` (pass, fail or unknown) and `reason`.
-
-Cambium has no CUE schema yet. One is due before `hello_world` runs.
+The schema follows placebo's `#Property` (statement, why, by, script) and adds `parameters` and inline `cases`. A case holds one value per parameter plus `evidence`, `verdict` (pass, fail or unknown) and `reason`.

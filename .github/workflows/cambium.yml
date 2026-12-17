@@ -1,0 +1,40 @@
+name: cambium
+# Checks every Cambium property file on each push. A failed run marks the commit failed.
+on:
+  push:
+    branches: [main]
+    paths: ["cambium/**", ".github/workflows/cambium.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: cue-lang/setup-cue@v1.0.1
+      - name: Property files match the schema
+        run: |
+          status=0
+          for f in $(find cambium -name property.yaml); do
+            cue vet -c -d '#Property' cambium/property.cue "$f" || { echo "::error file=$f::does not match #Property"; status=1; }
+          done
+          exit $status
+      - name: The schema rejects a broken file
+        run: "! cue vet -c -d '#Property' cambium/property.cue cambium/tests/broken.yaml"
+      - name: Placeholders and pairs
+        run: |
+          pip install --quiet pyyaml
+          python3 cambium/check.py $(find cambium -name property.yaml)
+      - name: Schema changes carry agreement
+        run: |
+          status=0
+          for c in $(git log --format=%H -- 'cambium/*.cue'); do
+            if ! git log -1 --format=%B "$c" | grep -q '^Schema-Agreed: '; then
+              echo "::error title=schema::commit ${c:0:7} changes a .cue file without a Schema-Agreed trailer"; status=1
+            fi
+          done
+          exit $status
