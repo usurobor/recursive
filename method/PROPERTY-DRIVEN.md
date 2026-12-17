@@ -56,6 +56,13 @@ Proposed in iteration, not yet agreed:
 - **Established names.** Repair and learning are the two directions of fit (Anscombe, Searle): world-to-word and word-to-world. Maintainer = maintained is autopoiesis (Maturana, Varela) and the self-hosting compiler.
 - **Open.** What chooses the dimensions at a node, now that two opposites are complete within a dimension by construction. Test: re-derive `trial.sensitive`'s parts from articulation alone and see whether `intelligent` and `valid` appear without the incidents that produced them.
 
+**Guards from TSC and cnos** (proposed 17 December; each to become an enforced check in the `hello_world` repo, since a lesson counts once it runs):
+
+1. *App first.* Nothing enters the kernel or core until `hello_world` needed it. The framework is extracted from the running app. (TSC formalized before a case ran; cnos got lost making the mechanical cells work.)
+2. *An articulation earns its place by yielding an oracle or changing a decision.* (Peter's 16 November rule for any new perspective.)
+3. *Complexity trip-wire.* When a formulation needs more clauses, step back and question it. (The 18 November rule from the ICW runs.) Candidate check: a size budget on the kernel.
+4. *A stop condition written before the build.* What result would make us drop CPF.
+
 ## Hello World
 
 Its own repository, later.
