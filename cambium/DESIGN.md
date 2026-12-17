@@ -100,6 +100,27 @@ First runs, 17 December: `coherent`'s nine cases each returned their own verdict
 - **Git is the log.** A change to a property carries its reason and evidence.
 - **Removal by reachability.** A mechanism or output lives while a path leads to it from the root.
 
+## In iteration: the two-property experiment (17 December, 5:41 PM ET)
+
+Proposed in the exchange relayed by Peter; additions marked Claude. Nothing here is decided or built.
+
+**The experiment.** Can the kernel run Hello World with two properties and nothing else: `coherent`, and `hello_world`, "On invocation, the system greets its user with Hello, World on the console"? No scripts, no cases for the app, no mechanization, no learning. The core stays empty; think of it as a standard library of properties available for composition.
+
+**The property is the program.** `hello_world` is a program written in English and the kernel is its interpreter. First tick: observe (the console is empty), verify (fail), generate (intelligence proposes printing the greeting), act (the kernel writes it), observe, verify (pass), rest. The second invocation does the same and calls intelligence again. A standalone program would come later, as a consequence of a library property such as `economical`.
+
+**The kernel's capacities,** as two articulations: observe ⟨ interaction with the environment ⟩ act; verify ⟨ interpretation of a property ⟩ generate. The environment supplies intelligence and the console.
+
+**Is the kernel itself a property?** Candidate statement: "All properties entrusted to the system hold."
+
+Claude's additions:
+
+- *This is a definition of runnable.* A property is runnable when the kernel can interpret it: observe, verify, generate, act. `coherent` does not run by itself; it is how verify is done. Here: the whole is the greeting, a is the statement of `hello_world`, b is the observed console.
+- *A fifth capacity follows from `coherent`: record.* A pass needs evidence that the observed line belongs to this invocation (the case of a line printed by another program). Without a record of its own acts the kernel can only return unknown and never rests.
+- *Generate and verify are separate calls.* One call that proposes and approves is one way counted twice.
+- *The kernel is a property and also a handwritten first realization,* as a self-hosting compiler still starts from a binary. `hello_world` passing is the evidence that the realization is a way the kernel property is present. "Entrusted" means the roots the system has committed to; `coherent` is applied, never entrusted.
+- *What keeps the experiment from being trivial:* the kernel never mentions greetings. Change only the statement of `hello_world` and the behaviour changes; nothing else is edited.
+- *The parameter question dissolves.* `hello_world` needs no parameters and there is no program source; the kernel binds the whole, a and b.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
