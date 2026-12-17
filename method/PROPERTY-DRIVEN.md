@@ -32,6 +32,30 @@ A concrete system adds its own input and output on top. Coherence Dialogue is on
 
 - **Every change to the memory carries its record.** Adding or changing a property keeps an entry with explanation, receipt and evidence; to be worked out. Starting points: the commit is the entry (git already keeps the diff, author and time; trailers carry the rest, as placebo's rule 12 `Property:` trailer does). Candidate fields: the triggering case (the disagreement that prompted it), the reason, the authority that accepted it, a prediction of which casebook verdicts will flip, and the observed verdict diff from running the old and new oracle over the casebook. The verdict diff is the receipt: mechanical, and cheap to check. Prior art: SIM's attempt records (rationale, predicted and observed outcomes, provenance), architecture decision records, reversible database migrations. The rule for a good record is itself a property, and evolves like any other. That property ("changed") is enforced mechanically: a required check fails any commit that touches a property without the record's trailers, and runs the old and new oracle to produce the verdict diff. Placebo already has the pattern: its workflow fails a commit that changes a `.cue` schema without a `Schema-Agreed:` line. "Changed" governs its own changes too; only the commit that creates it is exempt, as the base case.
 
+## CPF: coherence as the root (17 December, in iteration)
+
+Working name: CPF, coherent property framework. Defined within itself. Three layers: kernel (nothing can be subtracted), core, app (`hello_world`).
+
+**Root property.** `coherent`: the identity of the whole is preserved across its different articulations. Unfolding it at any node answers three questions: what is the whole, along which dimension does it articulate, what are its two opposing articulations. The oracle asks what would show the identity has been lost. Coherence is both the property to satisfy and the principle of decomposition; no separate decomposition principle is needed. This replaces the earlier start, which decomposed coherence into a list of desirable properties.
+
+Articulations found so far, written A ⟨ whole ⟩ B:
+
+| Whole | Articulations | Note |
+|---|---|---|
+| The greeting (`hello_world`) | given ⟨ greeting ⟩ received | The words can be uttered without greeting anyone |
+| A property | generator ⟨ property ⟩ verifier | One statement read in two directions; hard-to-construct, easy-to-verify is the asymmetry between them |
+| Restoration of coherence | repair ⟨ restoration ⟩ learning | Hold the property, change the instance; or hold the instance, change the articulation of the property. Placebo's spreadsheet case was learning |
+| A judgment | intelligence ⟨ judgment ⟩ mechanism | Mechanization preserves the identity of a judgment through a change in how it is performed |
+| The system (kernel) | maintainer ⟨ system ⟩ maintained; before ⟨ maintaining itself ⟩ after | The system after must be able to be the maintainer in the next articulation |
+
+Proposed in iteration, not yet agreed:
+
+- **The oracle of coherence is a round trip.** Cross to the other articulation and back, and compare: generate then verify; mechanize then compare with the intelligent judgment; maintain, then check the result can maintain. Same form as `decode(encode(x)) == x`.
+- **Which pair is incoherent picks the direction.** Instance against property: repair. The property against its own articulations (top statement against parts): learning.
+- **A judgment survives mechanization on the cases seen.** Mechanism holds its extension; intelligence holds its intension. It stops being the same judgment on a case outside what the mechanism was drawn from, which is where intelligence is recalled.
+- **Established names.** Repair and learning are the two directions of fit (Anscombe, Searle): world-to-word and word-to-world. Maintainer = maintained is autopoiesis (Maturana, Varela) and the self-hosting compiler.
+- **Open.** What chooses the dimensions at a node, now that two opposites are complete within a dimension by construction. Test: re-derive `trial.sensitive`'s parts from articulation alone and see whether `intelligent` and `valid` appear without the incidents that produced them.
+
 ## Hello World
 
 Its own repository, later.
