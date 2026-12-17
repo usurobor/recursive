@@ -28,6 +28,16 @@ def ask_reader(text):
         raise RuntimeError((r.stderr or r.stdout).strip()[:300])
     return r.stdout.strip()
 
+def read_verdict(reply):
+    """The reader's verdict and reason. A reason that quotes something breaks strict JSON, so fall back to reading the two fields."""
+    m = re.search(r"\{.*\}", reply, re.S)
+    try:
+        return json.loads(m.group(0))
+    except (AttributeError, ValueError):
+        v = re.search(r'"verdict"\s*:\s*"(pass|fail|unknown)"', reply)
+        r = re.search(r'"reason"\s*:\s*"(.*)"\s*\}', reply, re.S)
+        return {"verdict": v.group(1) if v else None, "reason": r.group(1) if r else ""}
+
 def settle(prop_dir, given, withhold=None):
     prop = yaml.safe_load(open(os.path.join(prop_dir, "property.yaml")))
     fields = list(prop.get("parameters", {})) + ["evidence"]
@@ -52,8 +62,7 @@ def settle(prop_dir, given, withhold=None):
         text += ("\nJudge this input against the property.\n\n" + dump(given) +
                  '\nReply with JSON only: {"verdict": "pass" | "fail" | "unknown", "reason": "<one sentence>"}')
         reply = ask_reader(text)
-        m = re.search(r"\{.*\}", reply, re.S)
-        out = json.loads(m.group(0)) if m else {}
+        out = read_verdict(reply)
         by += f" ({MODEL})"
     if out.get("verdict") not in VERDICTS or not str(out.get("reason", "")).strip():
         raise ValueError(f"no usable verdict in: {str(out)[:200]}")
