@@ -1,4 +1,5 @@
-# Draft 0.0.9, 17 December 2026. Statement converged. The root property of Cambium.
+# 1.0.0. Accepted by Peter on 17 December 2026, 4:29 PM ET ("Accept"). Frozen until operation teaches something new. The root property of Cambium.
+# History of drafts:
 # 0.0.9: the backup pair is replaced by two entries of one transaction; the pair about coherence itself rests on one recorded run (GPT).
 # 0.0.8: each kind of failure has a matching pass that differs in one thing.
 # 0.0.7: adds a case for one way counted twice, found by unfolding the statement (see method/PROPERTY-DRIVEN.md).

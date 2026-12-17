@@ -2,7 +2,7 @@
 
 Structure follows the Rust RFC template (summary, motivation, guide-level and reference-level explanation, drawbacks, rationale and alternatives, prior art, unresolved questions, future possibilities), with goals and non-goals from the Google design-doc convention and a decision log in the style of architecture decision records. Times are US Eastern.
 
-Status: draft. The root property, the schema and the checks exist. Nothing runs yet.
+Status: draft. The root property `coherent` is accepted at 1.0.0. The schema and the checks exist. Nothing runs yet.
 
 ## Summary
 
@@ -122,7 +122,7 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 
 ## Unresolved questions
 
-1. `coherent` 0.0.9: GPT's review says converge and freeze until operation teaches something new. Peter's own acceptance is not yet recorded.
+1. What a case of `hello_world` is made of. Claude proposed two parameters (the program's source, what the console shows) with the run record as evidence. Peter, 17 December: not yet.
 2. Cambium's own seed. GPT proposed six parts; Claude proposed one statement with no parts. Not ruled on.
 3. The change record for a property: its fields, and enforcing it by commit trailer.
 4. A `next` branch that reaches `main` only when checks pass.
@@ -158,6 +158,7 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 | 3:59 PM | `check.md` and `check.py` | Knowing what a file is; name for role, extension for performer | Peter |
 | 4:01 PM | Held-out tests that are not copies of the cases | A casebook is tested on what it has not shown | Peter |
 | 4:23 PM | `coherent` 0.0.9 frozen; `casebook.faithful` 0.0.1 withdrawn; a test run where calls fail to reach the judge is marked incomplete and fails; proceed to `hello_world` and let it earn the next property | GPT's review of main at `c28549b`, relayed by Peter | GPT; Claude agreed |
+| 4:29 PM | `coherent` is accepted as 1.0.0 | GPT's review found both objections to 0.0.8 resolved and reran the checks; Peter: "Accept" | Peter |
 
 ## Appendix B: rejected, with reasons
 
