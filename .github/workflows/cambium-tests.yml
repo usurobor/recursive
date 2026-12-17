@@ -1,7 +1,12 @@
 name: cambium-tests
 # Runs a property's held-out tests against a judge with no memory and no tools, and commits the results.
-# Start it by hand: Actions, cambium-tests, Run workflow. Needs the repository secret CLAUDE_CODE_OAUTH_TOKEN (a Claude subscription token).
+# Two ways to start it. By hand: Actions, cambium-tests, Run workflow.
+# By commit: push a change to cambium/<property>/runs/request.yaml (repeats and model); the commit is the request.
+# Needs the repository secret CLAUDE_CODE_OAUTH_TOKEN (a Claude subscription token).
 on:
+  push:
+    branches: [main]
+    paths: ["cambium/**/runs/request.yaml"]
   workflow_dispatch:
     inputs:
       property:
@@ -23,18 +28,35 @@ jobs:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Read the request
+        id: req
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            f=$(git diff --name-only HEAD~1 HEAD -- 'cambium/**/runs/request.yaml' | head -1)
+            [ -n "$f" ] || { echo "::error::no request.yaml changed in this commit"; exit 1; }
+            pip install --quiet pyyaml
+            echo "property=$(echo "$f" | sed -E 's|^cambium/(.*)/runs/request.yaml$|\1|')" >> "$GITHUB_OUTPUT"
+            echo "repeats=$(python3 -c "import yaml,sys;print(yaml.safe_load(open(sys.argv[1]))['repeats'])" "$f")" >> "$GITHUB_OUTPUT"
+            echo "model=$(python3 -c "import yaml,sys;print(yaml.safe_load(open(sys.argv[1]))['model'])" "$f")" >> "$GITHUB_OUTPUT"
+          else
+            echo "property=${{ inputs.property }}" >> "$GITHUB_OUTPUT"
+            echo "repeats=${{ inputs.repeats }}" >> "$GITHUB_OUTPUT"
+            echo "model=${{ inputs.model }}" >> "$GITHUB_OUTPUT"
+          fi
       - name: Secret present
         run: '[ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Add the repository secret CLAUDE_CODE_OAUTH_TOKEN"; exit 1; }'
       - name: Judge
         run: |
           pip install --quiet pyyaml
           npm install --global --silent @anthropic-ai/claude-code
-          out="cambium/${{ inputs.property }}/runs/tests-$(TZ=America/New_York date +%Y-%m-%d-%H%M)"
+          out="cambium/${{ steps.req.outputs.property }}/runs/tests-$(TZ=America/New_York date +%Y-%m-%d-%H%M)"
           failed=0
-          python3 cambium/coherent/runs/judge.py "cambium/${{ inputs.property }}/property.yaml" "cambium/${{ inputs.property }}/tests.yaml" "$out" "${{ inputs.repeats }}" "${{ inputs.model }}" || failed=1
+          python3 cambium/coherent/runs/judge.py "cambium/${{ steps.req.outputs.property }}/property.yaml" "cambium/${{ steps.req.outputs.property }}/tests.yaml" "$out" "${{ steps.req.outputs.repeats }}" "${{ steps.req.outputs.model }}" || failed=1
           cat "$out/RESULTS.md" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "cambium-tests"; git config user.email "noreply@github.com"
           label="test run"; [ "$failed" = 1 ] && label="INCOMPLETE test run"
-          git add "$out" && git commit -qm "Cambium: $label of ${{ inputs.property }} (${{ inputs.model }}, ${{ inputs.repeats }} repeats)" && git push
+          git pull -q --rebase; git add "$out" && git commit -qm "Cambium: $label of ${{ steps.req.outputs.property }} (${{ steps.req.outputs.model }}, ${{ steps.req.outputs.repeats }} repeats)" && git push
           # A run where any call failed to reach the judge fails the job: it is not a result.
           exit $failed
