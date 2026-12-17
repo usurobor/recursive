@@ -1,0 +1,3 @@
+# Experiment 1, swap test. Same kernel, another statement; nothing else differs from hello_world.
+statement: "On invocation, the system wishes its user Good morning on the console."
+why: If the kernel interprets properties, a different statement gives different behaviour with no change to the kernel.

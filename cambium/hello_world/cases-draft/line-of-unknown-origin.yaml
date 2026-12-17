@@ -1,5 +1,0 @@
-whole: the greeting "Hello, World"
-a: the program's source, which contains print("Hello, World")
-b: the console line Hello, World
-verdict: unknown
-evidence: Nothing records which program printed the line.

@@ -1,0 +1,3 @@
+# Experiment 1. An entrusted property: the whole app is this statement.
+statement: "On invocation, the system greets its user with Hello, World on the console."
+why: It is the smallest thing a user can watch the system do.

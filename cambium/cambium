@@ -1,0 +1,3 @@
+#!/bin/sh
+# cambium <property_name>: one tick of the kernel on an entrusted property.
+exec python3 "$(dirname "$0")/kernel.py" "$@"

@@ -1,5 +1,0 @@
-whole: the greeting "Hello, World"
-a: the statement that the program greets its user with Hello, World
-b: the console line Do not print Hello, World, from a recorded run of the program
-verdict: fail
-evidence: The console line tells the user not to print the words; it contradicts greeting them.

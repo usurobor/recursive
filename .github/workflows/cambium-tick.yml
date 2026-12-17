@@ -1,0 +1,41 @@
+name: cambium-tick
+# One tick of the kernel on an entrusted property, with the record committed.
+# A commit that changes cambium/<name>/tick.yaml requests a tick of <name>. A change to the kernel ticks hello_world.
+# Needs the repository secret CLAUDE_CODE_OAUTH_TOKEN.
+on:
+  push:
+    branches: [main]
+    paths: ["cambium/*/tick.yaml", "cambium/kernel.py"]
+permissions:
+  contents: write
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Secret present
+        run: '[ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Add the repository secret CLAUDE_CODE_OAUTH_TOKEN"; exit 1; }'
+      - name: Tick
+        run: |
+          pip install --quiet pyyaml
+          npm install --global --silent @anthropic-ai/claude-code
+          changed=$(git diff --name-only HEAD~1 HEAD)
+          names=$(echo "$changed" | grep -E '^cambium/[^/]+/tick\.yaml$' | sed -E 's|^cambium/([^/]+)/tick\.yaml$|\1|' || true)
+          [ -n "$names" ] || names=hello_world
+          failed=0
+          for name in $names; do
+            echo "\$ cambium $name"
+            code=0; ./cambium/cambium "$name" > console.txt 2> note.txt || code=$?
+            cat console.txt; cat note.txt
+            { echo "### \$ cambium $name"; echo '```'; cat console.txt; echo '```'; cat note.txt; echo; } >> "$GITHUB_STEP_SUMMARY"
+            [ "$code" = 0 ] || failed=1
+          done
+          rm -f console.txt note.txt
+          git config user.name "cambium-tick"; git config user.email "noreply@github.com"
+          git pull -q --rebase; git add cambium && git diff --cached --quiet || { git commit -qm "Cambium: tick record for ${GITHUB_SHA:0:7}" && git push; }
+          exit $failed

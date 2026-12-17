@@ -71,7 +71,7 @@ if __name__ == "__main__":
     fields = list(prop.get("parameters", {})) + ["evidence"]
     errors = same = 0
     print("| Case | Expected | Returned | Reason given |\n|---|---|---|---|")
-    for i, c in enumerate(prop["cases"]):
+    for i, c in enumerate(prop.get("cases", [])):
         try:
             v = settle(prop_dir, {f: c[f] for f in fields}, withhold=i)
             same += v["verdict"] == c["verdict"]
@@ -79,7 +79,7 @@ if __name__ == "__main__":
         except Exception as e:
             errors += 1
             print(f"| {i + 1}. {c[fields[0]]} | {c['verdict']} | not settled | {type(e).__name__}: {str(e)[:120]} |")
-    n = len(prop["cases"])
+    n = len(prop.get("cases", []))
     print(f"\n{same} of {n - errors} settled cases returned the case's verdict, each judged with that case withheld." +
           (f" {errors} of {n} were not settled; this run is incomplete." if errors else ""))
     sys.exit(1 if errors else 0)
