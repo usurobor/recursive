@@ -1,0 +1,4 @@
+# A commit that changes this file starts a run of this property's held-out tests.
+requested: 2026-12-17 4:56 PM ET, first run of the held-out tests, predictions in PREDICTIONS.md
+repeats: 3
+model: haiku
