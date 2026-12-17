@@ -4,6 +4,7 @@ The cambium is the thin living layer of a tree that lays down wood. Here: intell
 
 Design and decision log: [DESIGN.md](DESIGN.md). Background and prior art: [method/PROPERTY-DRIVEN.md](../method/PROPERTY-DRIVEN.md). Moves to its own repository once something runs.
 
+- `kernel.py` is the first handwritten kernel. `./cambium/cambium hello_world` runs one tick; `hello_world/` and `good_morning/` are entrusted properties, each one statement.
 - `coherent/property.yaml` is the root property with its cases in the same file, 1.0.0, accepted 17 December. `coherent/tests.yaml` holds 11 held-out tests; `coherent/runs/` holds recorded runs and predictions.
 - `hello_world/cases-draft/` holds the earlier greeting cases, kept for the `hello_world` property.
 

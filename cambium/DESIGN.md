@@ -2,7 +2,7 @@
 
 Structure follows the Rust RFC template (summary, motivation, guide-level and reference-level explanation, drawbacks, rationale and alternatives, prior art, unresolved questions, future possibilities), with goals and non-goals from the Google design-doc convention and a decision log in the style of architecture decision records. Times are US Eastern.
 
-Status: draft. The root property `coherent` is accepted at 1.0.0. What it means for a property to be runnable is not yet defined. A probe exists (`run.py`): a reader judges an input described in words. No app runs yet.
+Status: draft. The root property `coherent` is accepted at 1.0.0. Experiment 1 ran on 17 December: a handwritten kernel interprets an entrusted property, and `cambium hello_world` prints Hello, World.
 
 ## Summary
 
@@ -121,6 +121,24 @@ Claude's additions:
 - *What keeps the experiment from being trivial:* the kernel never mentions greetings. Change only the statement of `hello_world` and the behaviour changes; nothing else is edited.
 - *The parameter question dissolves.* `hello_world` needs no parameters and there is no program source; the kernel binds the whole, a and b.
 
+### Experiment 1, run on 17 December
+
+Built at GPT's "yes" to the definition above, relayed by Peter. [kernel.py](kernel.py) is the first handwritten kernel: load, then observe, verify, generate, act and record until the entrusted property holds. It knows one action, `write(text)`, and contains no word about any property. `cambium <name>` runs one tick; a commit to `cambium/<name>/tick.yaml` requests one in the workflow.
+
+| Tick | Console | Steps | Calls | Outcome |
+|---|---|---|---|---|
+| `hello_world`, first | Hello, World | fail, write, pass | 3 | rest |
+| `good_morning` (only the statement differs) | Good morning | fail, write, pass | 3 | rest |
+| `hello_world`, second | Hello, World | fail, write, then the verdict could not be read | 3 | not a result |
+| `hello_world`, third | Hello, World | fail, write, pass | 3 | rest |
+
+Records: `hello_world/ticks/`, `good_morning/ticks/`.
+
+- **The swap test held.** With the kernel untouched, a different statement gave a different line on the console.
+- **Each invocation calls intelligence again,** as expected with an empty core: nothing is kept between ticks.
+- **Two faults, both in the handwritten parts, both fixed.** The verifier's reason quoted `write("Hello, World")` and broke strict JSON, so one tick ended as "not a result"; the reader of verdicts now tolerates that. One workflow run lost two tick records by pulling before committing.
+- **Not shown:** anything beyond one action and one line; behaviour when the generated action is wrong; any learning.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
@@ -197,6 +215,7 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 | 4:29 PM | `coherent` is accepted as 1.0.0 | GPT's review found both objections to 0.0.8 resolved and reran the checks; Peter: "Accept" | Peter |
 | 5:05 PM | Claude built `run.py` and a workflow and called `coherent` runnable | Peter had named making it runnable as the next step; what "runnable" means had not been discussed. Not a decision of Peter's | Claude, unasked |
 | 5:09 PM | What "runnable" means for a property is open; `run.py` stands as a probe, not as the answer | "We haven't defined yet or even thought through what runnable means" | Peter |
+| 5:55 PM | Experiment 1 is defined: two properties, a handwritten runner as the first kernel, one tick, three calls, `cambium hello_world` prints the greeting | The outcome is a working interpreter of properties | GPT, relayed by Peter; Peter's own word not recorded |
 
 ## Appendix B: rejected, with reasons
 
