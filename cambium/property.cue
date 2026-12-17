@@ -8,7 +8,10 @@
 // Read from the directory, never written in the file:
 //   the property's name is its path;
 //   its parts are the properties in the directories beneath it;
-//   what settles it: check.py beside this file if there is one, else prompt.md if there is one, else the default reader given the statement.
+//   what settles it: check.py beside this file if there is one (a script performs the check),
+//   else check.md if there is one (a reader performs the check as written there),
+//   else the default reader given the statement and the cases.
+//   A file is named for its role; its extension says who performs it.
 
 #Property: {
 	statement: string & !="" // one positive sentence; the only thing a reader is asked
