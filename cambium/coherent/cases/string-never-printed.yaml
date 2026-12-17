@@ -1,5 +1,5 @@
 whole: the greeting "Hello, World"
 a: the program's source, which assigns "Hello, World" to a variable and exits
-b: what the console shows when the program runs, nothing
+b: the console after a recorded run of this source, which shows nothing
 verdict: fail
-counterexample: The greeting is in the source and absent from the console.
+evidence: The console lacks the line the greeting requires of it. The source holds the string and never prints it.

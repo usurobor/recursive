@@ -1,0 +1,5 @@
+whole: the greeting "Hello, World"
+a: the program's source, which contains print("Hello, World")
+b: the console line Hello, World
+verdict: fail
+evidence: The line was printed by another program; this source never ran. The two belong to different greetings.

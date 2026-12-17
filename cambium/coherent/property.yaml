@@ -1,10 +1,15 @@
-# Draft 0.0.2, 17 December 2026. Not accepted. The root property of Cambium.
-# 0.0.2: starts from the whole (Peter): the whole stands as a and as b. 0.0.1 started from a and b and asked whether they were the same.
+# Draft 0.0.3, 17 December 2026. Statement converged; evidence rules in iteration. The root property of Cambium.
+# 0.0.2: starts from the whole. 0.0.3: a and b are candidates; three ways to fail; pass needs evidence of what carries the whole; otherwise unknown.
 statement: "{whole} is present as {a} and as {b}"
 why: Wherever one thing stands for another, what matters about the whole can be lost without anyone noticing.
 parameters:
   whole: the one thing
-  a: one way it is present
-  b: another way it is present
-fail_with: a counterexample, something of the whole that a or b contradicts or lacks where the whole requires it
+  a: a candidate way it is present
+  b: another candidate way it is present
+pass_with: evidence of what carries the one whole from a to b
+fail_with:
+  - evidence that a or b contradicts the whole
+  - evidence that a or b lacks something the whole requires of it
+  - evidence that a and b belong to different wholes
+otherwise: unknown
 by: reader
