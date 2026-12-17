@@ -2,7 +2,7 @@
 
 Structure follows the Rust RFC template (summary, motivation, guide-level and reference-level explanation, drawbacks, rationale and alternatives, prior art, unresolved questions, future possibilities), with goals and non-goals from the Google design-doc convention and a decision log in the style of architecture decision records. Times are US Eastern.
 
-Status: draft. The root property `coherent` is accepted at 1.0.0. The schema and the checks exist. Nothing runs yet.
+Status: draft. The root property `coherent` is accepted at 1.0.0 and runs: an input committed to its `inputs/` directory gets a verdict committed to `verdicts/`. No app runs yet.
 
 ## Summary
 
@@ -78,6 +78,18 @@ One type, validated by [property.cue](property.cue).
 ### Checks on every push
 
 [The workflow](../.github/workflows/cambium.yml): every property file matches the schema; a deliberately broken file is rejected; [lint.py](lint.py) confirms placeholders match parameters, every failing case has a passing case differing in one field, and no test repeats a case. The linter checks form only: with the verdicts of a pair swapped it still passes, so whether the cases teach the statement needs a reader; a commit that changes the schema carries a `Schema-Agreed:` trailer.
+
+### Running a property
+
+[run.py](run.py) settles one input against a property and returns a verdict, a reason and who settled it. It follows the directory conventions: `check.py` if present, else a reader given the statement and cases (and `check.md` if present). The reader is one headless Claude Code call on Haiku in an empty directory, limited to one turn, on the subscription token.
+
+[The workflow](../.github/workflows/cambium-run.yml) makes a commit the request:
+
+- Commit `cambium/<property>/inputs/<name>.yaml`; the verdict is committed to `cambium/<property>/verdicts/<name>.yaml`.
+- Change a property's `property.yaml`; each of its cases is settled with that case withheld, and the table is committed under `runs/`.
+- A call that never reaches whoever settles it fails the run. It is never counted as a verdict.
+
+First runs, 17 December: `coherent`'s nine cases each returned their own verdict when withheld (9 of 9); its eleven held-out tests matched 97% with the statement alone and 94% with the cases ([report](coherent/runs/tests-2026-12-17-1655/REPORT.md)).
 
 ### Agreed in outline, not built
 
@@ -159,6 +171,7 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 | 4:01 PM | Held-out tests that are not copies of the cases | A casebook is tested on what it has not shown | Peter |
 | 4:23 PM | `coherent` 0.0.9 frozen; `casebook.faithful` 0.0.1 withdrawn; a test run where calls fail to reach the judge is marked incomplete and fails; proceed to `hello_world` and let it earn the next property | GPT's review of main at `c28549b`, relayed by Peter | GPT; Claude agreed |
 | 4:29 PM | `coherent` is accepted as 1.0.0 | GPT's review found both objections to 0.0.8 resolved and reran the checks; Peter: "Accept" | Peter |
+| 5:05 PM | `coherent` is runnable: `run.py`, with a commit as the request | "The next step is to make coherent property runnable" | Peter |
 
 ## Appendix B: rejected, with reasons
 

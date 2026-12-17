@@ -23,7 +23,7 @@ def dump(d):
 def ask_reader(text):
     with tempfile.TemporaryDirectory() as empty:
         r = subprocess.run(["claude", "-p", text, "--model", MODEL, "--max-turns", "1"],
-                           cwd=empty, capture_output=True, text=True, timeout=300)
+                           cwd=empty, stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=300)
     if r.returncode != 0:
         raise RuntimeError((r.stderr or r.stdout).strip()[:300])
     return r.stdout.strip()

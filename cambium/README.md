@@ -7,6 +7,10 @@ Design and decision log: [DESIGN.md](DESIGN.md). Background and prior art: [meth
 - `coherent/property.yaml` is the root property with its cases in the same file, 1.0.0, accepted 17 December. `coherent/tests.yaml` holds 11 held-out tests; `coherent/runs/` holds recorded runs and predictions.
 - `hello_world/cases-draft/` holds the earlier greeting cases, kept for the `hello_world` property.
 
+## Running a property
+
+Commit an input to `cambium/<property>/inputs/<name>.yaml` (one value per parameter, plus `evidence`). The verdict is committed to `cambium/<property>/verdicts/<name>.yaml`. Locally: `python3 cambium/run.py cambium/coherent <input.yaml>`, with `CLAUDE_CODE_OAUTH_TOKEN` set. Details: [DESIGN.md](DESIGN.md).
+
 ## Schema and checks
 
 [property.cue](property.cue) is the one schema. [The workflow](../.github/workflows/cambium.yml) runs on every push that touches `cambium/`: each `property.yaml` must match the schema, a deliberately broken file must be rejected, [lint.py](lint.py) confirms placeholders match parameters and every failing case has a passing case differing in one input field, and a commit that changes the schema must carry a `Schema-Agreed:` trailer.
