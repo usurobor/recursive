@@ -1,5 +1,7 @@
 # Backlog
 
+**Waiting on Peter:** the repository secret `CLAUDE_CODE_OAUTH_TOKEN` in `usurobor/recursive` (and `usurobor/placebo`). With it, `cambium-tests` runs held-out tests by one button, and the two placebo trials written on 17 December can run. No API key: Peter's decision, 17 December.
+
 Things Peter keeps missing while working. Newest first. Each entry: what is missing, the moment that showed it, and what already exists.
 
 ## 2026-12-17: Dispatch a case from a conversation to placebo

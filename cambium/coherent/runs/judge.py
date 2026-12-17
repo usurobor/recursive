@@ -1,14 +1,16 @@
 """Run coherent's held-out tests against a judge with no memory and no tools.
 
-Each call is one request to the Anthropic Messages API: a fresh context holding only what is sent.
+Each call is one headless Claude Code run (claude -p) in an empty directory, limited to one turn:
+a fresh context holding only what is sent, with no project files and no chance to use a tool result.
+It signs in with the subscription token in CLAUDE_CODE_OAUTH_TOKEN. Untested until that token exists.
 Arms: "statement" (statement, why, parameters) and "cases" (the same plus every case).
-Usage: ANTHROPIC_API_KEY=... python3 judge.py <property.yaml> <tests.yaml> <out_dir> [repeats] [model]
+Usage: CLAUDE_CODE_OAUTH_TOKEN=... python3 judge.py <property.yaml> <tests.yaml> <out_dir> [repeats] [model]
 """
-import json, os, re, sys, urllib.request, yaml
+import json, os, re, subprocess, sys, tempfile, yaml
 
 prop_path, tests_path, out_dir = sys.argv[1:4]
 repeats = int(sys.argv[4]) if len(sys.argv) > 4 else 3
-model = sys.argv[5] if len(sys.argv) > 5 else "claude-haiku-5-5"
+model = sys.argv[5] if len(sys.argv) > 5 else "haiku"
 prop, tests = yaml.safe_load(open(prop_path)), yaml.safe_load(open(tests_path))
 params = list(prop["parameters"])
 os.makedirs(out_dir, exist_ok=True)
@@ -25,11 +27,12 @@ def prompt(arm, t):
             '\nReply with JSON only: {"verdict": "pass" | "fail" | "unknown", "reason": "<one sentence>"}')
 
 def ask(text):
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages", method="POST",
-        headers={"x-api-key": os.environ["ANTHROPIC_API_KEY"], "anthropic-version": "2023-06-01", "content-type": "application/json"},
-        data=json.dumps({"model": model, "max_tokens": 200, "messages": [{"role": "user", "content": text}]}).encode())
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return json.load(r)["content"][0]["text"]
+    with tempfile.TemporaryDirectory() as empty:
+        r = subprocess.run(["claude", "-p", text, "--model", model, "--max-turns", "1"],
+                           cwd=empty, capture_output=True, text=True, timeout=300)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout).strip()[:300])
+    return r.stdout.strip()
 
 rows = []
 for arm in ("statement", "cases"):
