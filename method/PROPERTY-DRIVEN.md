@@ -56,6 +56,24 @@ Proposed in iteration, not yet agreed:
 - **Established names.** Repair and learning are the two directions of fit (Anscombe, Searle): world-to-word and word-to-world. Maintainer = maintained is autopoiesis (Maturana, Varela) and the self-hosting compiler.
 - **Open.** What chooses the dimensions at a node, now that two opposites are complete within a dimension by construction. Test: re-derive `trial.sensitive`'s parts from articulation alone and see whether `intelligent` and `valid` appear without the incidents that produced them.
 
+**From the 17 December exchange with GPT (relayed by Peter).** Agreed by Peter unless marked.
+
+- *Seed.* The whole human-authored system is one statement: "`hello_world` — the repository greets its reader with 'Hello, World' in its README." Everything else has a default; the default oracle interprets natural language and is replaceable without changing the property.
+- *One type.* There is one type, Property. Having parts is a stage in its life and a derived fact. Decomposition and mechanization are independent dimensions.
+- *Composition and application.* Composition says what constitutes satisfying a property. Application says what other properties must hold about a property and its realization (`compound.sound`, `oracle.faithful`); defined once with where it applies, as an aspect.
+- *One loop.* Does the property hold; if not, make it hold; verify. Evolution is that loop applied to framework properties (mechanization, learning, fidelity), since nothing in `hello_world` asks the system to get better at maintaining it.
+- *Self-hosting.* The framework is itself property-driven. Generation 0 is a handwritten interpreter; generation 1 is produced by applying it to the framework's own properties; the test is whether generation 2 can be produced without generation 0. Precedent: `compound.sound` applied to itself failed, and a loader constraint now covers the gap.
+- *Transition log.* Git is the log; each property transition carries a CUE-validated record, and nothing merges unless it validates. Two transitions move the verdict in opposite directions: repairing an artifact (fail → pass) and improving a property (an inadequate artifact passes → the same artifact fails). Each record names what stayed invariant and what changed.
+- *Intelligence changes the criterion of identity.* Unifying two things treated as different and separating two things treated as the same are one operation. Identity is relative to the property (the ICW point). Continuous inquiry asks both questions of every established property, even when everything passes.
+
+Claude's additions, proposed:
+
+- *The corrupted-script regress ends at content addressing.* A mechanism is a hash in an accepted commit. One aspect covers every artifact, scripts included: the working tree matches the last accepted commit, except where a change carries a valid transition record. A change with a record is evolution; a change without one is corruption, restored by checkout. The trusted base is what cannot restore itself: the git remote, the interpreter, the record check.
+- *The framework seed is also one statement with no parts,* e.g. "Properties entrusted here are kept true, with less intelligence each time." The six-part list (satisfaction, fidelity, recovery, learning, mechanization, economy) is derivable from three articulations: repair ⟨ restoration ⟩ learning; intelligence ⟨ judgment ⟩ mechanism, with fidelity as its coherence; remembering ⟨ memory ⟩ forgetting. Let operation find them.
+- *Generation 0 is git, one `reconcile(property)` function, and the transition record.* The record is the one thing that cannot be discovered later, because unrecorded history is gone.
+- *The two inquiry questions have mechanical generators.* Mutation testing: change the artifact so the property should fail; a mutant the oracle still passes shows two things wrongly treated as the same. Metamorphic testing: change the artifact in a way that should not matter; a flipped verdict shows two things wrongly treated as different. Intelligence judges only the survivors.
+- *Inquiry needs a stopping rule,* or it is the quote-polishing loop again: stop after N rounds that change nothing, resume when the property or its environment changes.
+
 **Guards from TSC and cnos** (proposed 17 December; each to become an enforced check in the `hello_world` repo, since a lesson counts once it runs):
 
 1. *App first.* Nothing enters the kernel or core until `hello_world` needed it. The framework is extracted from the running app. (TSC formalized before a case ran; cnos got lost making the mechanical cells work.)
