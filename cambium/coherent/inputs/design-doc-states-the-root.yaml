@@ -1,0 +1,4 @@
+whole: the statement of Cambium's root property
+a: the line statement in cambium/coherent/property.yaml, which reads "{whole} is present as {a} and as {b}"
+b: the sentence in cambium/DESIGN.md under "The root property", which reads "{whole} is present as {a} and as {b}"
+evidence: DESIGN.md introduces its sentence as the statement of coherent and names cambium/coherent/property.yaml as where the property is defined. Both lines were read from the files at one commit.

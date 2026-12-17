@@ -1,0 +1,52 @@
+name: cambium-run
+# Settles inputs against Cambium properties and commits the verdicts.
+# An input: commit cambium/<property>/inputs/<name>.yaml; the verdict appears at cambium/<property>/verdicts/<name>.yaml.
+# A change to a property's property.yaml, or to cambium/run.py, settles each of its cases with that case withheld.
+# Needs the repository secret CLAUDE_CODE_OAUTH_TOKEN.
+on:
+  push:
+    branches: [main]
+    paths: ["cambium/**/inputs/*.yaml", "cambium/**/property.yaml", "cambium/run.py"]
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Secret present
+        run: '[ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Add the repository secret CLAUDE_CODE_OAUTH_TOKEN"; exit 1; }'
+      - name: Settle
+        run: |
+          pip install --quiet pyyaml
+          npm install --global --silent @anthropic-ai/claude-code
+          changed=$(git diff --name-only HEAD~1 HEAD)
+          failed=0
+          for f in $(echo "$changed" | grep -E '^cambium/.+/inputs/[^/]+\.yaml$' || true); do
+            [ -e "$f" ] || continue
+            prop=$(echo "$f" | sed -E 's|^(cambium/.+)/inputs/[^/]+\.yaml$|\1|')
+            out="$prop/verdicts/$(basename "$f")"; mkdir -p "$prop/verdicts"
+            if python3 cambium/run.py "$prop" "$f" > "$out.tmp"; then
+              { echo "# Settled $(TZ=America/New_York date '+%Y-%m-%d %-I:%M %p') ET from $f at commit ${GITHUB_SHA:0:7}."; cat "$out.tmp"; } > "$out"
+              { echo "### $f"; echo '```yaml'; cat "$out"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::error file=$f::not settled"; failed=1
+            fi
+            rm -f "$out.tmp"
+          done
+          if echo "$changed" | grep -qx 'cambium/run.py'; then props=$(find cambium -name property.yaml -exec dirname {} \;)
+          else props=$(echo "$changed" | grep -E '^cambium/.+/property\.yaml$' | xargs -r -n1 dirname); fi
+          for prop in $props; do
+            mkdir -p "$prop/runs"; out="$prop/runs/cases-$(TZ=America/New_York date +%Y-%m-%d-%H%M).md"
+            { echo "# Cases of $prop, each settled with that case withheld"; echo; echo "Commit ${GITHUB_SHA:0:7}."; echo; } > "$out"
+            python3 cambium/run.py "$prop" --cases >> "$out" || failed=1
+            cat "$out" >> "$GITHUB_STEP_SUMMARY"
+          done
+          git config user.name "cambium-run"; git config user.email "noreply@github.com"
+          git pull -q --rebase; git add cambium && git diff --cached --quiet || { git commit -qm "Cambium: verdicts for ${GITHUB_SHA:0:7}" && git push; }
+          exit $failed
