@@ -1,4 +1,5 @@
-# Draft 0.0.7, 17 December 2026. Statement converged. The root property of Cambium.
+# Draft 0.0.8, 17 December 2026. Statement converged. The root property of Cambium.
+# 0.0.8: each kind of failure has a matching pass that differs in one thing.
 # 0.0.7: adds a case for one way counted twice, found by unfolding the statement (see method/PROPERTY-DRIVEN.md).
 # 0.0.6: the glider case is replaced by a parcel (Peter: too esoteric; GPT: its evidence did not settle continuity).
 # 0.0.5: cases live in this file and teach coherence across domains. A case is an input (whole, a, b, evidence)
@@ -52,6 +53,12 @@ cases:
     evidence: The file named backup is a link that points to the database file.
     verdict: fail
     reason: There is one file under two names, so the database is present in one way, and losing that file loses both.
+  - whole: a backup of the customer database
+    a: the database file on the server
+    b: the file named backup on a second disk
+    evidence: The backup is a separate file written last night, and its checksum matches the database's checksum from that time.
+    verdict: pass
+    reason: The database is present in two independent files, and the checksum carries it from one to the other.
   # Coherence itself.
   - whole: the property coherent
     a: its verdicts in the three transfer cases above
@@ -59,3 +66,9 @@ cases:
     evidence: The three transfer cases have identical whole, a and b, and three different verdicts.
     verdict: fail
     reason: No oracle given only those three inputs can return all three verdicts; the evidence must be an input.
+  - whole: the property coherent
+    a: its verdicts in the three transfer cases above
+    b: an oracle that receives whole, a, b and the evidence
+    evidence: In a recorded run the oracle returned pass, fail and unknown for the three transfer cases.
+    verdict: pass
+    reason: With the evidence as an input, the oracle's verdicts are the property's verdicts on these cases.
