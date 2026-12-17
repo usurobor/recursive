@@ -16,6 +16,18 @@ A system is a hierarchy of properties under one root purpose. The hierarchy is t
 
 A concrete system adds its own input and output on top. Coherence Dialogue is one: questions arrive through dialogue and answers are compiled from the hierarchy.
 
+## Design notes from the 17 December dialogue
+
+- **Questions are unarticulated properties.** A question is sensed; a property is named and carries an oracle. Only properties count as roots for garbage collection, because reachability must be checkable mechanically.
+- **Questions are also the test suite.** A question the hierarchy answers is a query. A question it fails on, or answers two ways, is the signal that evolves it.
+- **The root must make something garbage.** Test any candidate root by replaying past work: it should sweep the waste and keep what mattered. Replayed on placebo's week, "doing work improves the capacity to do future work" swept the framework-quote polishing and kept R006 and the self-prediction trials.
+- **The top statement carries the purpose.** A root defined only by its verifier invites Goodhart: loops satisfy the check and miss the point. Placebo's casebook loop passed every quote check while serving nothing.
+- **A forest forms by composition or division.** One root per running system. Systems compose by making one root a part of another; a subtree that no longer needs its root splits off as its own system.
+- **Composition pins versions; authority composes.** The composer pins the commit of the part it relies on; the part keeps its own maintainer; the composer decides when to move the pin.
+- **Property and aspect.** Every node is a property. A property that applies at every node rather than under one parent (evidence on every claim, times in ET) is an aspect, in the aspect-oriented-programming sense. Name the kind once there are enough of them.
+- **Properties outlast models.** Skills, harnesses and orchestration are tuned to a model and lose value with each new one; a property states what must hold whoever satisfies it. The hierarchy is the durable asset, as a SQL query outlasts its execution plan.
+- **The two-verdict mechanism has already run once, by hand.** On 16 December placebo's spreadsheet case passed every part of `trial.sensitive`; Peter asked "still cheating?" — the top oracle disagreeing with the combinator. The fix added the part `intelligent`.
+
 ## Hello World
 
 Its own repository, later.
@@ -40,6 +52,7 @@ Every element exists. The combination, and the run-time evolution of the hierarc
 | Intelligence leaves mechanism behind | Soar chunking ([manual](https://soar.eecs.umich.edu/soar_manual/04_ProceduralKnowledgeLearning)); Anderson's knowledge compilation (1983) | An impasse triggers deliberation; the result is compiled into a rule so the impasse never recurs | The direct ancestor of point 4; here the "rule" is a script or check committed to git |
 | Same, with LLMs | [LLM-as-Code](https://arxiv.org/pdf/2606.15874) (2026); [PROJ reflector](https://arxiv.org/pdf/2607.03766) (2026); "deterministic code before the LLM" practice | Program owns control flow, LLM called only where judgment is needed; distilled strategies reduce LLM calls | Mechanization is organised per property and measured as system health |
 | Declarative LM calls, compiled, with assertions | [DSPy](https://arxiv.org/abs/2310.03714) and [DSPy Assertions](https://arxiv.org/pdf/2312.13382) | Signatures say what, a compiler finds how; assertions retry and self-refine | Closest LLM framework; its signatures are typed I/O, here the unit is a verifiable property with a casebook |
+| Pruning by measurement | [Cortex](https://arxiv.org/abs/2610.14216) (2026) | Agent skills and rules evolve and are pruned when measurement does not support them | Pruning applied to skill text; here to properties, mechanisms and outputs alike |
 | Memory of why, not just what | [Self-Improvement Memory](https://arxiv.org/abs/2611.18856), Google 2026 | Carrying edit rationale and predicted-vs-observed outcomes transfers better than carrying the evolved harness | Supports keeping the hierarchy's evolution history (rejections with reasons) as part of the system |
 
 ## What to borrow
