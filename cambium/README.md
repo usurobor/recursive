@@ -4,4 +4,5 @@ The cambium is the thin living layer of a tree that lays down wood. Here: intell
 
 Drafts only. Background and open points: [method/PROPERTY-DRIVEN.md](../method/PROPERTY-DRIVEN.md). Moves to its own repository once something runs.
 
-- `coherent/` is the root property, draft 0.0.1. Draft 0.0.2 starts from the whole. Proposed reading: a property is a whole; its statement, the thing it is about, its oracle and any mechanism are ways it is present, checked pairwise.
+- `coherent/property.yaml` is the root property with its cases in the same file, draft 0.0.5.
+- `hello_world/cases-draft/` holds the earlier greeting cases, kept for the `hello_world` property.

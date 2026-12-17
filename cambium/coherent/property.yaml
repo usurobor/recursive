@@ -1,6 +1,7 @@
-# Draft 0.0.4, 17 December 2026. Statement converged. The root property of Cambium.
-# 0.0.4: the pass and fail rules are gone; the cases show them. A verdict is pass, fail or unknown.
-# To be enforced by schema, not prose: a pass case names what carries the whole; a fail case gives its evidence.
+# Draft 0.0.5, 17 December 2026. Statement converged. The root property of Cambium.
+# 0.0.5: cases live in this file and teach coherence across domains. A case is an input (whole, a, b, evidence)
+# and an expected output (verdict, reason). Evidence is given to the oracle; verdict and reason are not.
+# Held-out tests go in tests.yaml beside this file.
 statement: "{whole} is present as {a} and as {b}"
 why: Wherever one thing stands for another, what matters about the whole can be lost without anyone noticing.
 parameters:
@@ -8,3 +9,44 @@ parameters:
   a: a candidate way it is present
   b: another candidate way it is present
 by: reader
+cases:
+  # Same whole, a and b; the evidence varies.
+  - whole: a transfer of $100 from Alice to Bob
+    a: a debit of $100 in Alice's account
+    b: a credit of $100 in Bob's account
+    evidence: Both entries belong to transaction 123.
+    verdict: pass
+    reason: One transfer is present as a decrease and as an increase.
+  - whole: a transfer of $100 from Alice to Bob
+    a: a debit of $100 in Alice's account
+    b: a credit of $100 in Bob's account
+    evidence: Alice's debit paid Charlie. Bob's credit came from David.
+    verdict: fail
+    reason: Two different transfers happen to have the same amount.
+  - whole: a transfer of $100 from Alice to Bob
+    a: a debit of $100 in Alice's account
+    b: a credit of $100 in Bob's account
+    evidence: Only the amounts and the account balances are available.
+    verdict: unknown
+    reason: Nothing establishes that the two entries belong to one transfer.
+  # Same a, b and evidence; the whole varies.
+  - whole: a refund of $100 from Bob to Alice
+    a: a debit of $100 in Alice's account
+    b: a credit of $100 in Bob's account
+    evidence: Both entries belong to transaction 123.
+    verdict: fail
+    reason: The entries move money from Alice to Bob; a refund from Bob to Alice requires the opposite.
+  # Another domain: one thing followed through change.
+  - whole: one glider on a Game of Life board
+    a: five live cells in the glider shape at generation 0
+    b: five live cells in the glider shape one cell down and right at generation 4
+    evidence: Generations 0 to 4 of the board are recorded, and each follows from the one before by the rules.
+    verdict: pass
+    reason: The recorded steps carry the one glider from the first position to the second.
+  # Coherence itself.
+  - whole: the property coherent
+    a: its verdicts in the three transfer cases above
+    b: an oracle that receives only whole, a and b
+    evidence: The three transfer cases have identical whole, a and b, and three different verdicts.
+    verdict: fail
+    reason: No oracle given only those three inputs can return all three verdicts; the evidence must be an input.
