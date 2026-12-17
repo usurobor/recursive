@@ -1,15 +1,10 @@
-# Draft 0.0.3, 17 December 2026. Statement converged; evidence rules in iteration. The root property of Cambium.
-# 0.0.2: starts from the whole. 0.0.3: a and b are candidates; three ways to fail; pass needs evidence of what carries the whole; otherwise unknown.
+# Draft 0.0.4, 17 December 2026. Statement converged. The root property of Cambium.
+# 0.0.4: the pass and fail rules are gone; the cases show them. A verdict is pass, fail or unknown.
+# To be enforced by schema, not prose: a pass case names what carries the whole; a fail case gives its evidence.
 statement: "{whole} is present as {a} and as {b}"
 why: Wherever one thing stands for another, what matters about the whole can be lost without anyone noticing.
 parameters:
   whole: the one thing
   a: a candidate way it is present
   b: another candidate way it is present
-pass_with: evidence of what carries the one whole from a to b
-fail_with:
-  - evidence that a or b contradicts the whole
-  - evidence that a or b lacks something the whole requires of it
-  - evidence that a and b belong to different wholes
-otherwise: unknown
 by: reader
