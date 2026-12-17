@@ -48,5 +48,5 @@ jobs:
             cat "$out" >> "$GITHUB_STEP_SUMMARY"
           done
           git config user.name "cambium-run"; git config user.email "noreply@github.com"
-          git pull -q --rebase; git add cambium && git diff --cached --quiet || { git commit -qm "Cambium: verdicts for ${GITHUB_SHA:0:7}" && git push; }
+          git add cambium && git diff --cached --quiet || { git commit -qm "Cambium: verdicts for ${GITHUB_SHA:0:7}" && git pull -q --rebase && git push; }
           exit $failed

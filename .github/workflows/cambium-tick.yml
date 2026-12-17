@@ -37,5 +37,5 @@ jobs:
           done
           rm -f console.txt note.txt
           git config user.name "cambium-tick"; git config user.email "noreply@github.com"
-          git pull -q --rebase; git add cambium && git diff --cached --quiet || { git commit -qm "Cambium: tick record for ${GITHUB_SHA:0:7}" && git push; }
+          git add cambium && git diff --cached --quiet || { git commit -qm "Cambium: tick record for ${GITHUB_SHA:0:7}" && git pull -q --rebase && git push; }
           exit $failed

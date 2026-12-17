@@ -57,6 +57,6 @@ jobs:
           cat "$out/RESULTS.md" >> "$GITHUB_STEP_SUMMARY"
           git config user.name "cambium-tests"; git config user.email "noreply@github.com"
           label="test run"; [ "$failed" = 1 ] && label="INCOMPLETE test run"
-          git pull -q --rebase; git add "$out" && git commit -qm "Cambium: $label of ${{ steps.req.outputs.property }} (${{ steps.req.outputs.model }}, ${{ steps.req.outputs.repeats }} repeats)" && git push
+          git add "$out" && git commit -qm "Cambium: $label of ${{ steps.req.outputs.property }} (${{ steps.req.outputs.model }}, ${{ steps.req.outputs.repeats }} repeats)" && git pull -q --rebase && git push
           # A run where any call failed to reach the judge fails the job: it is not a result.
           exit $failed
