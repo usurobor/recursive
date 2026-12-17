@@ -1,0 +1,46 @@
+# Draft 0.0.1, 17 December 2026. Not accepted.
+# This is `coherent` applied: the whole is a property, a is its statement, b is its cases.
+# The four failing cases are Claude's drafts of `coherent` on 17 December; each passing case is the draft that fixed it.
+statement: "{property} is present as its statement and as its cases"
+why: A reader learns a property from its cases. Cases that teach something else, or less, pass for the property unnoticed.
+parameters:
+  property: the property being taught
+by: reader
+check: Give a reader only the cases and ask what property they teach. Compare the answer with the statement.
+cases:
+  # The cases teach another thing.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: All five cases are about a program printing a greeting.
+    verdict: fail
+    reason: A reader of the cases learns when a greeting was printed; the statement is about any whole.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: The cases cover a money transfer, a parcel, a backup and the property itself.
+    verdict: pass
+    reason: What the cases share is the statement, since they share no subject.
+  # The statement counted twice.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: The definition lists three rules for failing, and each case's reason repeats one of the rules.
+    verdict: fail
+    reason: The rules do the teaching and the cases restate them, so the property is present in one way.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: The definition holds the statement and no rules; each case gives its own evidence and reason.
+    verdict: pass
+    reason: The cases show on their own what the rules said.
+  # The cases fall short of the statement.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: The statement asserts one whole, two ways, and each a way the whole is present. No case fails on "two ways".
+    verdict: fail
+    reason: A reader of the cases would pass one thing counted twice.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: Each of the three things the statement asserts has a failing case.
+    verdict: pass
+    reason: Every way the statement can fail is shown.
+  # The cases do not show what decides.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: A failing case and the nearest passing case differ in subject, evidence and whole at once.
+    verdict: fail
+    reason: A reader cannot tell which difference turned the verdict.
+  - property: coherent, "{whole} is present as {a} and as {b}"
+    evidence: Each failing case has a passing case that differs from it in one field.
+    verdict: pass
+    reason: The one difference is what decides.
