@@ -1,0 +1,18 @@
+property: hello_world
+statement: On invocation, the system greets its user with Hello, World on the console.
+started: '2026-12-17T23:00:16+00:00'
+model: haiku
+steps:
+- observe: the console of this invocation, which shows nothing
+  verify:
+    verdict: fail
+    reason: The kernel executed no actions in this invocation and the console is empty, so the greeting never happens and the console does not show the property as Hello, World.
+    settled_by: reader (haiku)
+- generate:
+    action: write
+    text: Hello, World
+  act: write("Hello, World")
+  effect: console now has 1 line(s)
+- error: 'JSONDecodeError: Expecting '','' delimiter: line 1 column 108 (char 107)'
+calls: 3
+outcome: a call failed; this tick is not a result

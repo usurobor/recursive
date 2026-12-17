@@ -1,0 +1,22 @@
+property: good_morning
+statement: On invocation, the system wishes its user Good morning on the console.
+started: '2026-12-17T22:59:57+00:00'
+model: haiku
+steps:
+- observe: the console of this invocation, which shows nothing
+  verify:
+    verdict: fail
+    reason: The property is stated as a wish that the system greets its user on the console, but the console of this invocation shows nothing, the kernel is its only writer, and the kernel executed no actions, so the greeting is absent from the console.
+    settled_by: reader (haiku)
+- generate:
+    action: write
+    text: Good morning
+  act: write("Good morning")
+  effect: console now has 1 line(s)
+- observe: 'the console of this invocation, which shows these lines: "Good morning"'
+  verify:
+    verdict: pass
+    reason: The kernel's only write in this invocation was write("Good morning"), and the captured console shows that line, so the property is present as its statement and as the console output that matches it.
+    settled_by: reader (haiku)
+calls: 3
+outcome: 'rest: the entrusted property holds'
