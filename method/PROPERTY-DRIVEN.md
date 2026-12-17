@@ -1,0 +1,49 @@
+# Property-driven systems
+
+Status: idea, 17 December 2026. Nothing built yet.
+
+A system is a hierarchy of properties under one root purpose. The hierarchy is the only artifact a human maintains. Everything else — docs, code, skills, agents, loops — is compiled from it, checked against it, and collected when nothing in the hierarchy needs it.
+
+## The idea
+
+1. **Root.** One composite property states the system's purpose. A system has exactly one root; "root" is a role, so a root property can also be composed as a part of another system's hierarchy.
+2. **Properties carry oracles.** Each property has an oracle that decides pass or fail: a script, a model, or a human. Parts compose through mechanical combinators (`all_of` for now).
+3. **A composite has two verdicts.** The combinator over its parts, and an oracle on its own statement. When they disagree, the decomposition is wrong: parts pass and the top fails means a part is missing; parts fail and the top passes means a part is wrong or overfitted. Each disagreement becomes a proposed change to the hierarchy.
+4. **Intelligence turns into mechanism through operation.** When the top oracle keeps agreeing with the combinator, it is sampled, then dropped. When a model resolves a failure, it leaves a mechanical check or repair behind, so the same failure never needs intelligence twice. Health measure: model calls per tick, trending to zero.
+5. **Recovery escalates by cost.** Check fails → mechanical repair (restore the last passing commit) → model, given the failing check → human.
+6. **Garbage collection by reachability.** An output or loop lives while a path leads to it from the root. Being referenced is not enough: loops that cite each other form a cycle with no root.
+7. **The human maintains the hierarchy.** By accepting agents' proposals, or by proposing changes that agents test. Authority sits at the top levels; lower parts are delegated, bounded and revocable.
+
+A concrete system adds its own input and output on top. Coherence Dialogue is one: questions arrive through dialogue and answers are compiled from the hierarchy.
+
+## Hello World
+
+Its own repository, later.
+
+- **Seed:** one composite property, "README with Hello, World". No parts, no scripts.
+- **Tick:** compile the README from the property, judge it with a model oracle, recompile on drift.
+- **Growth:** the seed is ambiguous on purpose (exact string? other text allowed? must the file exist first?). Each oracle disagreement settles one question as a new part.
+- **Done:** the property is held true by mechanism alone — a `grep` check and a script writer — with intelligence invoked only when the check fails and mechanical recovery does not hold.
+
+## Prior and current art
+
+Every element exists. The combination, and the run-time evolution of the hierarchy, is what this idea adds. No novelty is claimed for any part.
+
+| Element here | Closest art | What it shows | Where this differs |
+|---|---|---|---|
+| Name | [Property-driven development](https://opus.bibliothek.uni-augsburg.de/opus4/files/44841/44841.pdf), Baumeister, Knapp, Wirsing, SEFM 2004; also used for [property-based TDD](https://dev.to/meeshkan/introduction-to-properties-driven-development-547g) and [hardware design](https://eit.rptu.de/fgs/eis/research/pdd) | Development led by properties that tie tests and formal specs together | Extends the term from development time to a running system that evolves its own properties |
+| Hierarchy with AND refinement, completeness of the split | KAOS goal-oriented requirements engineering ([SysML/KAOS](https://arxiv.org/pdf/1811.04732)) | Goals refined into subgoals that must all hold; leaves assigned to agents | KAOS refines at design time by an analyst; here oracle disagreement at run time drives refinement |
+| Claims down to evidence | Goal Structuring Notation, assurance cases ([GSN](https://en.wikipedia.org/wiki/Goal_structuring_notation)) | A top claim decomposed until each subclaim rests on evidence | Same shape; here each leaf's evidence is a live oracle, re-run every tick |
+| Hierarchy as source, artifacts regenerated | Spec-driven development, "spec-as-source" level ([Piskala 2026](https://arxiv.org/pdf/2602.00180); [GitHub Spec Kit](https://learn.microsoft.com/en-us/training/modules/spec-driven-development-github-spec-kit-enterprise-developers/2-review-spec-driven-development-approach)) | Specification as source of truth, code continuously regenerated | Specs there are prose behaviour descriptions read by a coding agent; properties here carry oracles and evolve from their own failures |
+| Tick that restores the property | Kubernetes controllers ([docs](https://kubernetes.io/docs/concepts/architecture/controller/)) | Declared desired state; level-triggered loops close the gap | Same loop; the desired state is a property hierarchy that itself changes |
+| Monitor, analyse, plan, execute | MAPE-K self-adaptive systems, now with LLMs in analyse and plan ([KIT 2026](https://publikationen.bibliothek.kit.edu/1000194592)) | Feedback loop toward system goals, intelligence in the middle | Intelligence is expected to leave the loop over time |
+| Intelligence leaves mechanism behind | Soar chunking ([manual](https://soar.eecs.umich.edu/soar_manual/04_ProceduralKnowledgeLearning)); Anderson's knowledge compilation (1983) | An impasse triggers deliberation; the result is compiled into a rule so the impasse never recurs | The direct ancestor of point 4; here the "rule" is a script or check committed to git |
+| Same, with LLMs | [LLM-as-Code](https://arxiv.org/pdf/2606.15874) (2026); [PROJ reflector](https://arxiv.org/pdf/2607.03766) (2026); "deterministic code before the LLM" practice | Program owns control flow, LLM called only where judgment is needed; distilled strategies reduce LLM calls | Mechanization is organised per property and measured as system health |
+| Declarative LM calls, compiled, with assertions | [DSPy](https://arxiv.org/abs/2310.03714) and [DSPy Assertions](https://arxiv.org/pdf/2312.13382) | Signatures say what, a compiler finds how; assertions retry and self-refine | Closest LLM framework; its signatures are typed I/O, here the unit is a verifiable property with a casebook |
+| Memory of why, not just what | [Self-Improvement Memory](https://arxiv.org/abs/2611.18856), Google 2026 | Carrying edit rationale and predicted-vs-observed outcomes transfers better than carrying the evolved harness | Supports keeping the hierarchy's evolution history (rejections with reasons) as part of the system |
+
+## Open questions
+
+1. When does a top oracle move from always-on to sampled: a fixed count of agreements or a statistical bound?
+2. Can an agent change the root, or only the human?
+3. Does generating artifacts from properties work, or only verifying them? Placebo's evidence so far supports properties as verifiers; generation is untested.
