@@ -184,6 +184,8 @@ Every element exists; the combination and the evolution of the hierarchy at run 
 6. Where reification (the whole kept as a third thing beside a and b) falls among the three kinds.
 7. What the kernel is, exactly. Earned so far by the app: a runner that records a run.
 
+8. Raised by Peter after experiment 1 (17 December, 6:12 PM ET): can a real system be decomposed into a property hierarchy and glued back together? Experiment 1 has one property, one action and no shared state, so it says nothing about the glue. And how does the system know "greet" means "write"? There, the model's prior and a one-item action list settled it, and the verifier shares that prior. Candidate answers, untested: the tick record names each such substitution once, as a proposed property for the human to accept or change; an accepted reading is pinned as a case. A second experiment needs two properties that meet in shared state.
+
 ## Future possibilities
 
 - A queue that takes a case from a conversation and runs it in placebo ([backlog](../BACKLOG.md)), as a second app.
