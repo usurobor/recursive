@@ -157,6 +157,7 @@ Peter's thoughts, captured at his request, then GPT's reply to them. Nothing her
 **Claude's notes for the next round.**
 
 - A runner that only instantiates is close to what an agent command line already is: one call with tools in a directory. That fits the non-goal of building no runtime. What Cambium adds is what the call leaves behind: properties and mechanisms.
+- Peter, 8:06 PM ET: a runner can be a shell that takes a root property and invokes a model, but it is probably more than an agent command line. Claude's candidate list of what a runner does beyond one model call: choose mechanism before intelligence (run the mechanical interpreter if one exists for this environment, else invoke the model: the `check.py` before `check.md` rule applied to the kernel itself); keep verify and generate in separate contexts; tell the model what environment and capabilities it has; keep the record; carry proposals to the human. The agent command line supplies one leg of that, the call to intelligence.
 - The runner still fixes something: the capabilities it exposes. Those are the deterministic executors of Peter's 7 December principle; intelligence proposes and acts only through them.
 - Verification stays a separate fresh call, or the instantiating intelligence grades its own work.
 - An environment reading acted on before acceptance should be reversible; a durable change (editing a README) is proposed first.
