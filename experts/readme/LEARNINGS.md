@@ -31,6 +31,7 @@ Readers leave at every section. So each section gives the departing reader the m
 4. The purpose states what the repository does today. Write that narrowly first, then generalize: drop the counts and names that will change, and add the goal.
 5. The purpose rules things out. A statement that stays true whatever is found gives no rule for what belongs.
 6. One worked case follows the claim directly, before any list.
+6a. The case is told as a punch line a new reader gets in one reading. The placebo README first showed its case as a table of two arms; Peter: "super unclear for a new reader". Three sentences replaced it ([before](https://github.com/usurobor/placebo/blob/322723b/README.md), after: the current README).
 7. A limit sits beside the claim it limits. A limits section at the bottom reaches almost nobody.
 8. The reader's benefit is carried by the opening and by the reach. Neither example has a "why you should care" section.
 9. One section gives the reader something to do.
