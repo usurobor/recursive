@@ -165,6 +165,32 @@ Peter's thoughts, captured at his request, then GPT's reply to them. Nothing her
 - An environment reading acted on before acceptance should be reversible; a durable change (editing a README) is proposed first.
 - A next experiment could instantiate the same two statements in two environments and compare what "greeted" becomes in each, and whether the reading is recorded as a property.
 
+## In iteration: a trail of failures, with git as its log (18 December, 4:37 PM ET)
+
+Built in placebo in one evening, outside Cambium's machinery. Recorded here because it does what Cambium's properties were meant to do, with far less.
+
+**What it is.** Three things, each in the place the substrate already gives it:
+
+| Part | Where it lives | What it holds |
+|---|---|---|
+| The summary | [`TRAIL.md`](https://github.com/usurobor/placebo/blob/f783117/TRAIL.md) | One row per property: a word or two, and one sentence showing a real failure of it |
+| The current state | [`AUDIT.md`](https://github.com/usurobor/placebo/blob/f783117/AUDIT.md) | The latest audit's findings; each run replaces the file |
+| The log | `git log` | One commit per audit, with one `Trail: <property>` line per finding |
+
+A fresh model [audits](https://github.com/usurobor/placebo/blob/f783117/.github/workflows/audit.yml) the repository against the trail. A [script](https://github.com/usurobor/placebo/blob/f783117/tools/audit_trailers.py) turns its findings into the commit's trailer lines, so no agent has to remember to. `git log --format='%(trailers:key=Trail,valueonly)' | sort | uniq -c` counts how often each property was found broken. [`AGENTS.md`](https://github.com/usurobor/placebo/blob/f783117/AGENTS.md) tells any agent to read the trail first and to name the rows that bear on its task.
+
+**What it suggests for Cambium.**
+
+1. **A property needs a word and one real failure, and no definition.** The model already knows what "fair" or "consistent" means. What it lacks is the prompt to ask the question in the right place. The row points; the model supplies the meaning.
+2. **The file is its own schema.** A `Trail:` line is valid when its word is in the trail's first column. Adding a row makes a word valid; no separate schema says so.
+3. **The log is written by the checker.** A convention that asks an agent to label its own fixes will be skipped. The audit that finds the failure writes the record.
+4. **Nothing accumulates in the tree.** The table is overwritten and history keeps the records. This is the seed-and-wood split with git as the wood.
+5. **Properties come from failures.** Each row was added after something broke, with the instance as its sentence. None was designed ahead.
+
+**What it showed on its first day.** Two audits by one fresh Sonnet copy each, about $0.70 a run, found about 30 confirmed problems in files written that evening. The second audit's findings fell on consistent (8), checked (4), complete (2), and current, linked and measured (1 each). Rows repeated before and after the trail existed.
+
+**Not shown.** That reading the trail prevents a failure. The audits catch failures afterwards. Whether findings per audit fall over time is the test, and it has not run long enough to say.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
