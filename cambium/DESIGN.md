@@ -2,7 +2,7 @@
 
 Structure follows the Rust RFC template (summary, motivation, guide-level and reference-level explanation, drawbacks, rationale and alternatives, prior art, unresolved questions, future possibilities), with goals and non-goals from the Google design-doc convention and a decision log in the style of architecture decision records. Times are US Eastern.
 
-Status: draft. The root property `coherent` is accepted at 1.0.0. Experiment 1 ran on 17 December: a handwritten kernel interprets an entrusted property, and `cambium hello_world` prints Hello, World.
+Status: draft. The root property `coherent` is accepted at 1.0.0. Experiment 1 ran on 17 December: a handwritten loop interprets an entrusted property on the console. Peter has since separated runner from kernel; that loop is a specimen and the kernel is open again.
 
 ## Summary
 
@@ -138,6 +138,29 @@ Records: `hello_world/ticks/`, `good_morning/ticks/`.
 - **Each invocation calls intelligence again,** as expected with an empty core: nothing is kept between ticks.
 - **Two faults, both in the handwritten parts, both fixed.** The verifier's reason quoted `write("Hello, World")` and broke strict JSON, so one tick ended as "not a result"; the reader of verdicts now tolerates that. One workflow run lost two tick records by pulling before committing.
 - **Not shown:** anything beyond one action and one line; behaviour when the generated action is wrong; any learning.
+
+## In iteration: runner and kernel are different things (17 December, 7:59 PM ET)
+
+Peter's thoughts, captured at his request, then GPT's reply to them. Nothing here is decided.
+
+**Peter.** What is wrong with experiment 1: there can be many runners (console, GitHub Action, web app, UI). A runner cannot have or know a `write` operation; its job is to execute the kernel. At first the only way to do that is probably to invoke intelligence and pass it the kernel property, because the system does not yet know what environment it is being instantiated in. That intelligence has to work out the environment and what "greet" means there. Since there are many possibilities it does some default, or captures it as a property ("greeted: written to console", "greeted: written to README"). Doing so evolves `hello_world` from a generic purpose to a more specific one, with the human able to accept or reject. Later, that intelligence can replace the loop the runner invokes with a mechanical thing that fits that runner (Python where it is Python).
+
+**GPT.** The runner was conflated with the kernel. The runner's responsibility can be as small as instantiating Cambium in an environment: invoke intelligence with the kernel property, the entrusted properties, and access to the environment through whatever capabilities it provides.
+
+- *The first tick is already evolution.* With the app as "The user is greeted with Hello, World", intelligence discovers where it is and what a greeting is there: a line in a terminal, a line in a README, a landing page, a Telegram message. The first thing Cambium generates may be a property. It is a hypothesis until the human accepts it; the original property is unchanged.
+- *Two independent dimensions.* Meaning: a generic purpose becomes more specific properties. Execution: intelligent interpretation becomes mechanical implementation.
+- *The kernel too.* Intelligent interpreter ⟨ kernel ⟩ mechanical interpreter; the kernel property stays the same.
+- *The correction.* We were preparing to handwrite the very thing we wanted the system to discover.
+
+**What this makes of experiment 1.** `kernel.py` is a console runner and a kernel in one file, with `write` and the console written in by hand. It stands as a specimen of the mechanical interpreter a system might arrive at for one environment, and as something to compare against. It is not the kernel.
+
+**Claude's notes for the next round.**
+
+- A runner that only instantiates is close to what an agent command line already is: one call with tools in a directory. That fits the non-goal of building no runtime. What Cambium adds is what the call leaves behind: properties and mechanisms.
+- The runner still fixes something: the capabilities it exposes. Those are the deterministic executors of Peter's 7 December principle; intelligence proposes and acts only through them.
+- Verification stays a separate fresh call, or the instantiating intelligence grades its own work.
+- An environment reading acted on before acceptance should be reversible; a durable change (editing a README) is proposed first.
+- A next experiment could instantiate the same two statements in two environments and compare what "greeted" becomes in each, and whether the reading is recorded as a property.
 
 ## Rationale and alternatives
 
