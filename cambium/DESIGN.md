@@ -214,7 +214,7 @@ The current best statement of how to build a system with a language model inside
 **What the evening showed, each with its case.**
 
 1. **A document a model writes freely will drift from any agreed shape.** Trial reports had an agreed shape in prose; 21 of 22 had no chart and no test noticed. The fix was to stop the model writing the document: it returns five fields, and the renderer builds the one report.
-2. **The fact check earns its place.** The model wrote the figure 240 into a "measured" cell three times in three runs; it had copied it from the predictions. A script that looks each figure up in the computed results rejected it every time ([record](https://github.com/usurobor/placebo/blob/2671afb/trials/prime/runs/2026-12-18-2001/interpret.jsonl)).
+2. **The fact check earns its place.** The model wrote the figure 240 into a "measured" cell three times in three runs; it had copied it from the predictions. A script that looks each figure up in the computed results rejected it every time ([record](https://github.com/usurobor/placebo/blob/6cae372e104df1f92a41b92b9934a8057cf8a59f/trials/prime/runs/2026-12-18-2001/interpret.jsonl)).
 3. **Send a rejected reply back once, with the reason.** Without that, two runs lost their interpretation to a single wrong figure. With it, the third run was rejected, corrected and passed, for 7 cents.
 4. **Text a model reads needs no schema. Text a script reads needs one.** The instruction stays prose. The reply, the trial's settings and each call record have schemas, checked on every push.
 5. **The check that finds a problem writes the log entry.** An audit's commit message is built from its validated findings, so the history can be counted by a one-line git command and no agent has to remember a convention.
