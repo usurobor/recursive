@@ -290,6 +290,39 @@ Writing code by the code operation follows from the rule already in force: to as
 
 **Order of building, if it is built.** First, requests as red branches for the code operation: small, and it replaces the prose orders. Second, a few weeks of real work done that way. Third, the planner, only when writing trial requests by hand has become the slow part.
 
+## Proposed: the unit of work is an operation that carries what it has learned (19 December, 8:38 AM ET)
+
+Peter's design, given as "my human thing": "I feel we simply went from properties to intelligent operations. There's still hierarchy." Not built. It refines the section above and answers a question the two days left open: where do instructions to a model live, and what makes them hold?
+
+**The unit.** An operation is a package with everything it needs to do one kind of work: its instruction, the shapes of what it reads and returns, its checks, and its trail, the record of how this kind of work has failed here. The trail is an asset handed to the model with the instruction. Nothing about the work lives outside the package, so an agent reads what bears on the task in front of it and no more. This is the code rule "related things are together" applied to instructions; a single instruction file for a whole repository breaks it.
+
+**The hierarchy.** There is one operation per kind of work, and it may have sub-operations.
+
+- **Code** is the top level for engineering. Depending on the task it hands the work to design, to code, or to test.
+- **Writing** is the same: a top level that hands the work on by what is being written (a README, the findings, a trial report).
+- **Trial** and **audit** as they are today; a trial's solve, judge and interpret are its sub-operations already.
+
+Handing work down is a call inside one package, the way a trial calls its steps. Between top-level operations nothing is called: they read and write the repository, as in the sections above. Choosing the sub-operation is itself a small judgment a model returns as one of a fixed set of choices, which code then matches on.
+
+**How the hierarchy grows.** A sub-operation emerges when a trail appears. Nothing is split in advance. When failures of one distinct kind collect in an operation's trail, that kind of work gets its own package and takes those rows with it. Structure is then a record of where the work has gone wrong, and the amount of it is bounded by experience. By this rule placebo has already earned a writing operation: most rows of its one trail are failures of writing.
+
+**The general principle.** Failure results in learning, and the learning is captured in the operation.
+
+**One amendment from the evidence of these two days.** How the learning is captured matters. In placebo, in order of what held:
+
+1. A mechanism: a type, a test, a schema, the hook. Held every time.
+2. The message of a check at the moment it rejects. Fixed the reply on the retry.
+3. A case with its receipt, the trail row. Helped a reader find the same failure; did not stop it recurring (the row `consistent` has the highest count in the log).
+4. A stated property. Set the direction; was broken whenever keeping it cost effort.
+
+So a failure is captured in the strongest form it allows. If a check can hold it, the operation gains the check and the trail row points at it. If only a reader can judge it, it stays a row, and the operation names who judges. The property words of the earlier framework survive as the labels of trail rows.
+
+**Open.**
+
+- Whether a trail handed to the model changes its output, compared with the same instruction and no trail. Untested; placebo is the place to test it.
+- Whether a split helps or only moves text around. The first real split will show.
+- The cost. placebo's tools went from about 1,100 lines to about 3,700 in two days; a hierarchy adds structure, and the rule that it grows only from a trail is the guard.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
