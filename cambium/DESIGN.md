@@ -325,6 +325,42 @@ So a failure is captured in the strongest form it allows. If a check can hold it
 - Whether a split helps or only moves text around. The first real split will show.
 - The cost. placebo's tools went from about 1,100 lines to about 3,700 in two days; a hierarchy adds structure, and the rule that it grows only from a trail is the guard.
 
+## Review of the three proposals above, and what it changes (19 December, 11:38 AM ET)
+
+GPT read the sections above against placebo's code and the seven `prime` runs of the day. Two of its claims of fact were checked on the repository and hold. Where it and the sections above disagree, it is right.
+
+**1. Properties are the fundamental thing; they did not shrink into labels.** The section on operations says the property words "survive as the labels of trail rows". The code says more. placebo's check for unfinished runs is an executable property of a trial. Its list of rule functions for a commit message and for a push is the property framework again, reached through implementation: each rule is a named condition with its own evaluator. Three things, kept apart:
+
+| | What it is |
+|---|---|
+| Property | What must hold |
+| Operation | The capacity to bring it about, or to restore it |
+| Trail | The history of finding out what holding it takes |
+
+An operation exists because there is something to maintain. Properties and operations each have a hierarchy, and the two need not match. The ladder of how a failure is captured (mechanism, message, case, statement) is then a ladder of how far a property has been made executable.
+
+**2. "Requests with no record" is not the test of finished work.** A failed attempt also leaves a record, and a finished result can later stop being valid. placebo shows it: of the seven runs, four had the model's prose rejected, and each of those four reports lost its table of prediction verdicts, although a script computes those verdicts and no model is involved ([one of them](https://github.com/usurobor/placebo/blob/af871dc/trials/prime/runs/2026-12-19-1150/RESULTS.md) holds its `predictions.yaml` and has no Predictions section). The renderer writes the table only inside the branch for an accepted interpretation. The check for unfinished runs calls such a run finished, because a report exists. So the rule becomes: an operation, when woken, restores the properties entrusted to it that do not hold. "Has a report" is one such property and a weak one; "the report shows every part a script computed, whatever happened to the prose" is another, and nothing stated it.
+
+**3. Shared properties need a home.** Moving each instruction into its operation is right, and some conditions belong to no single operation: records do not change, every claim has its source, a model is used only where a mechanism cannot do the job, what generates is not what accepts. That shared set is what the earlier work called the kernel. In placebo it is the shared package and the push rules. The migration is also less far along than the proposal reads: three of placebo's instructions still tell their model to start from the one instruction file.
+
+**4. An amendment to "a sub-operation emerges when a trail appears".** A cluster of failures of one kind is a candidate for a split. Whether the split works better is found by trying it.
+
+**The whole, as GPT put it.**
+
+| | |
+|---|---|
+| Git | Persistent state and history |
+| Properties | Conditions of coherence |
+| Operations | Capacities to restore coherence |
+| Intelligence | Judgment where mechanisms are insufficient |
+| Mechanisms | Judgments already settled |
+| Trail | Accumulated experience |
+| Evolution | Changes to any of these that come from experience |
+
+Self-repair changes the implementation so that an existing property holds. Self-improvement changes the system's capacity to recognize and satisfy properties. Evolution can change the properties. placebo has shown the first once, on a planted bug. The second and third have so far been done by Peter with an assistant, from outside.
+
+**The next experiment.** Move one small case of the second into placebo. The missing prediction tables are the case, and they are being left unfixed for it: can the repository find the fault itself, state the property (what a script computed is shown whatever happens to the prose), and keep it, with nobody telling it where to look? That would count for more than another planted crash.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
