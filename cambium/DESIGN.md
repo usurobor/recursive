@@ -380,6 +380,24 @@ The description of the running system has one home, in the repository it describ
 | Replacing a test that pins how something is built, with independent acceptance | Not built. It is what the prune operation needs first |
 | The trail handed to a model as an asset | Done for eng's steps. Whether it changes anything is untested |
 
+## Minimality, and the first case for pruning (19 December, 5:26 PM ET)
+
+From GPT's review of eng's first requests, checked against placebo's records.
+
+**A definition that can be worked with.** Everything necessary is present, and everything present is necessary. The first half produces engineering work: find what has to exist for a request to be met. The second produces pruning work: find what came to exist without the request needing it. Eng and prune are two readings of one property, judged against the same purpose, and both take judgment.
+
+**What prune looks for.** Lines saved is the wrong ranking, because the worst case below added none.
+
+| Kind | Question |
+|---|---|
+| Redundancy | Is this already done elsewhere? |
+| Obsolescence | Does the reason it was added still hold? |
+| Accidental constraint | Did something become required only because another change needed it? |
+
+**The first case, an accidental constraint.** The request was that one attempt cost one model call. The design wrote one behaviour as "`Settings().rounds` is still 2". The test step took that literally and built the settings with no arguments, which could not run, because a model had to be named. The code step was not allowed to touch that file. The redesign allowed it, and the code gave every step a default model so the test could pass ([commit](https://github.com/usurobor/placebo/commit/08011d2)). Nobody asked for a default model. An incidental phrase in a design was frozen into a test, and production behaviour was widened to satisfy the test. Every check passed.
+
+**Two kinds of change to itself.** A system can change itself to satisfy its existing tests; placebo has done that several times now, once on a failure nobody planted. It can also find that a test protects nothing any more, or blocks a simplification, and argue for replacing it with a test of what was meant to be protected. placebo cannot do that yet: its first request to shrink a package removed 14 lines of 260, because a test pins the names of eleven functions and the code may not edit tests. A mechanism that once protected the system then keeps it from getting simpler. Replacing such a test needs acceptance from outside the operation that proposes it.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
