@@ -220,7 +220,7 @@ The current best statement of how to build a system with a language model inside
 5. **The check that finds a problem writes the log entry.** An audit's commit message is built from its validated findings, so the history can be counted by a one-line git command and no agent has to remember a convention.
 6. **Removing a tool removes what only it could do.** Replacing the old runner with the loop left five of six trials unable to run, because the reply's schema knew one kind of answer. The guard is a test that runs every trial dry.
 
-**Where it goes past the pattern.** A web application sends a bad form back and stays the same. Here a step that fails for good (a script raises, or the same rejection comes back twice) starts the change operation with the failure as its request. That operation must return a test and a fix; a script applies the test alone and requires it to fail, then applies the fix and requires everything to pass. Being built on 18 December; not yet shown to work.
+**Where it goes past the pattern.** A web application sends a bad form back and stays the same. Here a script that crashes leads to a failing test, and a failing test leads to a fix. The first version did this through a special path and was replaced the same evening; the next section has the design that stands.
 
 **What this does not give.** Form and verified figures. A report can pass every check and still say something dull or misleading. That judgment stays with the maintainer and with an audit that reads for meaning.
 
@@ -247,7 +247,7 @@ Peter's realization at the end of the same evening, and his remark on it: "Again
 
 **Two levels, which the first write-up of this section mixed up** (Peter's correction, 8:57 PM ET). placebo has three operations: audit, trial and code. Borrowing from microservices, they are micro-agents: each is started by a request in the repository, works alone and pushes. Solve, judge and interpret are steps inside the trial operation: one model call each, with a form to fill. A step is called by its own operation, as any function is. Rule 1 is about operations. In placebo today both kinds sit side by side in one `ops/` folder, which is how the mix-up arose; the folder layout should show the two levels.
 
-**Status.** Being built in placebo on 18 December as a replacement for the special path, on the condition that it removes more code than it adds. Not yet shown to work.
+**Status: shown to work once, on a planted bug (18 December, 9:02 PM ET).** A real run crashed in the report renderer. A step wrote [a failing test](https://github.com/usurobor/placebo/commit/817b97b) and pushed it; the hook held the push, ran the code operation, and the [fix](https://github.com/usurobor/placebo/commit/9cd70b9) landed on main with the test, with no person or outside agent involved. Peter: "first example of self-repairing system. As rudimental as it is." What this run does and does not show: the bug was one missing table entry, planted by us; the system noticed only because the script crashed; the `failed/` branch has run in tests only. It did not remove more code than it added (2,484 lines to 2,544), and it needs a small push command beside the hook, because git fixes a push's contents before the hook runs.
 
 ## Rationale and alternatives
 
