@@ -317,6 +317,8 @@ Handing work down is a call inside one package, the way a trial calls its steps.
 
 So a failure is captured in the strongest form it allows. If a check can hold it, the operation gains the check and the trail row points at it. If only a reader can judge it, it stays a row, and the operation names who judges. The property words of the earlier framework survive as the labels of trail rows.
 
+**One instruction file for the whole repository is not the solution** (Peter, 10:32 AM ET, after the assistant cited placebo's `AGENTS.md` as a rule binding itself: "Agents.md are not for you, they're for operations. Which once again suggests agents.md is actually not a solution."). The file is read by agents sent in from outside to do work by hand, and by nobody else: an operation reads its own instruction, and the assistant talking with the maintainer is governed by him. In this design nobody works from outside, so the file has no reader. Each of its rules has one of two homes. A rule a mechanism can hold becomes the mechanism (the tests before a push, the form of a commit message, records never changed). A rule only judgment can hold goes into the operation that does that kind of work, with its trail (how Python is written here belongs to the code operation; how a report reads belongs to writing). The file is a holdover from the time before the operations existed, and it shrinks as they take over the work.
+
 **Open.**
 
 - Whether a trail handed to the model changes its output, compared with the same instruction and no trail. Untested; placebo is the place to test it.
