@@ -245,11 +245,50 @@ Peter's realization at the end of the same evening, and his remark on it: "Again
 
 **The resemblance to Erlang** (Peter's, same evening). Small isolated workers that share nothing and talk only by messages; a worker that hits a problem fails loudly instead of defending itself; a supervisor notices the failure and restarts or repairs; what the supervisor cannot handle goes up a level. Here the workers are operations, the message is a commit, the supervisor is the hook with the code operation, and the level above is the `failed/` branch and the maintainer. One difference: an Erlang worker has a private mailbox, and here every worker reads one shared history. That is closer to what the field calls a blackboard: everyone reads and writes one public record.
 
-**Git is also the state of the work, so resuming needs no operation of its own** (GPT's review, relayed by Peter, 9:40 PM ET). The repair above fixed the renderer and stopped; the run that had crashed kept its fallback report. The first idea was a "resume" step. The simpler reading: each operation, whenever it is woken, asks one question of the repository: is anything entrusted to me still unfinished? A run with recorded calls and no full report is unfinished, whoever or whatever caused that. The repair knows nothing about the trial and the trial knows nothing about the repair; both read the repository. Engineers call this a reconciliation loop, or level-triggered as against edge-triggered: act on the state you find, not on the event that woke you. It is the tick of the `hello_world` experiment earlier in this document, arrived at from the other side. For derived files the test of "finished" needs no marker: render again from the records and compare; a report that comes out different was unfinished. Two conditions make it safe: every action can be repeated without harm, and a step that costs money records its attempts so a wake-up cannot retry it forever.
+**Git is also the state of the work, so resuming needs no operation of its own** (GPT's review, relayed by Peter, 9:40 PM ET). The repair above fixed the renderer and stopped; the run that had crashed kept its fallback report. The first idea was a "resume" step. The simpler reading: each operation, whenever it is woken, asks one question of the repository: is anything entrusted to me still unfinished? A run with recorded calls and no full report is unfinished, whoever or whatever caused that. The repair knows nothing about the trial and the trial knows nothing about the repair; both read the repository. Engineers call this a reconciliation loop, or level-triggered as against edge-triggered: act on the state you find, not on the event that woke you. It is the tick of the `hello_world` experiment earlier in this document, arrived at from the other side. The mark of unfinished work is the cheapest one available: a run that has its calls and no report is unfinished (Peter, who rejected rendering every report again on every push as wasted compute). A crash therefore writes no report at all, and the failure record beside the calls says why. Built in placebo on 19 December; its first pass on a real unfinished run has not happened yet. Two conditions make it safe: every action can be repeated without harm, and a step that costs money records its attempts so a wake-up cannot retry it forever.
 
 **Two levels, which the first write-up of this section mixed up** (Peter's correction, 8:57 PM ET). placebo has three operations: audit, trial and code. Borrowing from microservices, they are micro-agents: each is started by a request in the repository, works alone and pushes. Solve, judge and interpret are steps inside the trial operation: one model call each, with a form to fill. A step is called by its own operation, as any function is. Rule 1 is about operations. In placebo today both kinds sit side by side in one `ops/` folder, which is how the mix-up arose; the folder layout should show the two levels.
 
 **Status: shown to work once, on a planted bug (18 December, 9:02 PM ET).** A real run crashed in the report renderer. A step wrote [a failing test](https://github.com/usurobor/placebo/commit/817b97b) and pushed it; the hook held the push, ran the code operation, and the [fix](https://github.com/usurobor/placebo/commit/9cd70b9) landed on main with the test, with no person or outside agent involved. Peter: "first example of self-repairing system. As rudimental as it is." What this run does and does not show: the bug was one missing table entry, planted by us; the system noticed only because the script crashed; the `failed/` branch has run in tests only. It did not remove more code than it added (2,484 lines to 2,544), and it needs a small push command beside the hook, because git fixes a push's contents before the hook runs.
+
+## Proposed: intelligent operations, driven by requests in git (19 December, 8:16 AM ET)
+
+Not built. It answers Peter's question after two days of the work above: an agent was still being handed long prose orders outside the repository to write the code, while trials start from a line appended to a file, audits from a touched file, and fixes from a failing test. What single design covers all of it?
+
+**Three kinds of content.** Everything in the repository is one of these:
+
+| Kind | What it is | Who writes it | Examples in placebo |
+|---|---|---|---|
+| Request | What someone wants | A person, an agent, or an operation one level up | A line in `trials/RUN`; a failing test |
+| Record | What happened | The operation that did the work; never edited afterwards | A run folder's calls; a step's record; a commit and its trailers |
+| View | Records, rendered | A script | A trial report, `AUDIT.md`, the list of findings |
+
+Git already gives the tables: a file of requests that only grows, folders of records, and views whose history is the log.
+
+**One rule for every operation.** When woken, find the requests that have no record, do them, commit the records. Views are rendered again from what changed. Who woke the operation, and why, does not matter. This is the reconciliation loop of the section above, applied to all work and not only to resuming.
+
+**How each operation is asked.**
+
+| Operation | A request is | It is finished when |
+|---|---|---|
+| Trial | A line in the requests file naming the trial and its size | The run folder has its report |
+| Code | A branch with failing tests and a few lines of intent | The tests pass and the change is on main; the branch is cleared |
+| Audit | A change to main since the last audit, or an explicit ask | Its findings are recorded |
+
+Writing code by the code operation follows from the rule already in force: to ask for code, push failing tests. For a fix that is one test. For a feature it is the tests that say what done means. The operation works on the branch with read tools and as many turns as it needs, and its output is still edits judged by those tests. A branch left red after its attempts is the escalation. So the `failed/` branch of the hook and a request branch are one thing: an open branch with red tests is the code operation's unfinished work.
+
+**The level above.** A goal is a request to a planner, for example "find evidence that a written skill raises the level of a coding agent's work". The planner reads the goal, the findings and the list of ideas, and writes trial requests, each with its plan and its predictions as data. The trial operation runs them. The planner wakes again, reads the results against the goal, and either asks for the next trial or records that the goal is answered. The shape is the one below it: generate, act, verify. The lists of ideas and of system work that placebo keeps by hand are request tables for the planner and for the code operation.
+
+**What the person and the assistant do.** The person writes goals, reads views and picks up escalations. The assistant writes requests and reads views; it stops being the one who does the work.
+
+**Cautions.**
+
+- Design does not go away. A large build becomes an ordered list of tests, and writing them is the design work. It moves into the repository, where it can be read and checked.
+- Prose has no tests. A change of wording cannot be asked for as a failing test; the audit remains the check on documents.
+- The planner is the piece most like the earlier general frameworks: built before a need. The record of this work says to leave goal generation alone for now.
+- Operations still clear their own finished state (the code operation deletes its resolved branches). A separate collector would take that from them; it is in placebo's backlog as design, not needed yet.
+
+**Order of building, if it is built.** First, requests as red branches for the code operation: small, and it replaces the prose orders. Second, a few weeks of real work done that way. Third, the planner, only when writing trial requests by hand has become the slow part.
 
 ## Rationale and alternatives
 
