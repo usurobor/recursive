@@ -229,6 +229,24 @@ The current best statement of how to build a system with a language model inside
 - Whether the auditor moves here as a reusable workflow that each repository calls at a pinned commit, bringing only its own trail of failures and a list of what to read. Untested on a second repository, and untested with an empty trail.
 - The cost in code: placebo's tools and operations went from about 1,100 to about 1,900 lines in the evening, roughly a third of the growth being tests.
 
+## In iteration: git is the communication layer (18 December, 8:47 PM ET)
+
+Peter's realization at the end of the same evening, and his remark on it: "Again we arrive to this." The earlier designs (cnos, Dialogue) reached the same place from the top down; this time it came from one bug.
+
+**Where it came from.** A script crashed during a run. The first fix was a special path: a failure file, a script that built a request, and a call from one operation into another. Peter's questions took it apart one at a time: a failing test is already a complete request for a fix; a push is already an event; a hook already runs on a push, on whatever machine pushes; a branch already holds an attempt that did not work.
+
+**The design, in three rules.**
+
+1. **Operations never invoke each other.** Each one reads the repository, does its work and pushes. It has no knowledge of which operation comes next.
+2. **To ask for a fix, push a failing test.** Nothing else is needed to say what is broken.
+3. **One pre-push hook is the whole bus.** Green goes through. Red runs the code operation, which may change code and may not change tests, and the push is made again. After two failed rounds the failing test and the attempts go to a branch named `failed/…`, main stays as it was, and the run fails with the branch named. A person or an agent picks the branch up from there.
+
+**What git supplies, so nothing has to be built.** The state is the tree. The message is a commit. "What happened since I last looked" is a diff. The trigger is a hook. An unanswered escalation is a branch, and the list of them is one command. GitHub supplies a computer and a wake-up, and can be swapped for any machine that can run the hook.
+
+**The resemblance to Erlang** (Peter's, same evening). Small isolated workers that share nothing and talk only by messages; a worker that hits a problem fails loudly instead of defending itself; a supervisor notices the failure and restarts or repairs; what the supervisor cannot handle goes up a level. Here the workers are operations, the message is a commit, the supervisor is the hook with the code operation, and the level above is the `failed/` branch and the maintainer. One difference: an Erlang worker has a private mailbox, and here every worker reads one shared history. That is closer to what the field calls a blackboard: everyone reads and writes one public record.
+
+**Status.** Being built in placebo on 18 December as a replacement for the special path, on the condition that it removes more code than it adds. Not yet shown to work. Open: [`tools/trial.py`](https://github.com/usurobor/placebo/blob/main/tools/trial.py) still calls the solve, judge and interpret steps directly, which rule 1 would forbid.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
