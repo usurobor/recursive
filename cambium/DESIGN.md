@@ -194,6 +194,41 @@ A fresh model [audits](https://github.com/usurobor/placebo/blob/f783117/.github/
 
 **Not shown.** That reading the trail prevents a failure. The audits catch failures afterwards. Whether findings per audit fall over time is the test, and it has not run long enough to say.
 
+## In iteration: the model's reply is user input (18 December, 8:22 PM ET)
+
+The current best statement of how to build a system with a language model inside it. It comes from one evening of rebuilding [placebo](https://github.com/usurobor/placebo), where every rule below was added after something broke. Peter's observation at the end: the result looks like model, view, controller.
+
+**The rule.** Treat a model's reply the way a web application treats a submitted form: never trusted, checked for form, checked against what is already known, and sent back with the error when it fails. Everything else is ordinary code.
+
+**The parts, in the words of that pattern.**
+
+| Part | In placebo | What it must never do |
+|---|---|---|
+| Model: the stored data | JSON records in the run folder, each kind with a CUE schema | Be edited by hand, or hold text a script has to parse |
+| View: the renderer | A script that writes the report from the records | Compute a result, call a model, or render a partial report when a field is missing |
+| Controller: the loop | One file, [`tools/step.py`](https://github.com/usurobor/placebo/blob/2671afb/tools/step.py): build the input, call the model, validate, check, render, commit | Name any one operation, or let a second file call a model |
+| The user at the form | The language model | Write a file, a commit message or a document directly |
+
+**An operation is a folder of four files** beside that loop: the instruction the model reads, the schema its reply must fit, a script that checks the reply's facts by running something, and a script that renders it. placebo has five: audit, change, solve, judge, interpret. A new one costs four files and no change to the loop.
+
+**What the evening showed, each with its case.**
+
+1. **A document a model writes freely will drift from any agreed shape.** Trial reports had an agreed shape in prose; 21 of 22 had no chart and no test noticed. The fix was to stop the model writing the document: it returns five fields, and the renderer builds the one report.
+2. **The fact check earns its place.** The model wrote the figure 240 into a "measured" cell three times in three runs; it had copied it from the predictions. A script that looks each figure up in the computed results rejected it every time ([record](https://github.com/usurobor/placebo/blob/2671afb/trials/prime/runs/2026-12-18-2001/interpret.jsonl)).
+3. **Send a rejected reply back once, with the reason.** Without that, two runs lost their interpretation to a single wrong figure. With it, the third run was rejected, corrected and passed, for 7 cents.
+4. **Text a model reads needs no schema. Text a script reads needs one.** The instruction stays prose. The reply, the trial's settings and each call record have schemas, checked on every push.
+5. **The check that finds a problem writes the log entry.** An audit's commit message is built from its validated findings, so the history can be counted by a one-line git command and no agent has to remember a convention.
+6. **Removing a tool removes what only it could do.** Replacing the old runner with the loop left five of six trials unable to run, because the reply's schema knew one kind of answer. The guard is a test that runs every trial dry.
+
+**Where it goes past the pattern.** A web application sends a bad form back and stays the same. Here a step that fails for good (a script raises, or the same rejection comes back twice) starts the change operation with the failure as its request. That operation must return a test and a fix; a script applies the test alone and requires it to fail, then applies the fix and requires everything to pass. Being built on 18 December; not yet shown to work.
+
+**What this does not give.** Form and verified figures. A report can pass every check and still say something dull or misleading. That judgment stays with the maintainer and with an audit that reads for meaning.
+
+**Open.**
+
+- Whether the auditor moves here as a reusable workflow that each repository calls at a pinned commit, bringing only its own trail of failures and a list of what to read. Untested on a second repository, and untested with an empty trail.
+- The cost in code: placebo's tools and operations went from about 1,100 to about 1,900 lines in the evening, roughly a third of the growth being tests.
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
