@@ -245,7 +245,9 @@ Peter's realization at the end of the same evening, and his remark on it: "Again
 
 **The resemblance to Erlang** (Peter's, same evening). Small isolated workers that share nothing and talk only by messages; a worker that hits a problem fails loudly instead of defending itself; a supervisor notices the failure and restarts or repairs; what the supervisor cannot handle goes up a level. Here the workers are operations, the message is a commit, the supervisor is the hook with the code operation, and the level above is the `failed/` branch and the maintainer. One difference: an Erlang worker has a private mailbox, and here every worker reads one shared history. That is closer to what the field calls a blackboard: everyone reads and writes one public record.
 
-**Status.** Being built in placebo on 18 December as a replacement for the special path, on the condition that it removes more code than it adds. Not yet shown to work. Open: [`tools/trial.py`](https://github.com/usurobor/placebo/blob/main/tools/trial.py) still calls the solve, judge and interpret steps directly, which rule 1 would forbid.
+**Two levels, which the first write-up of this section mixed up** (Peter's correction, 8:57 PM ET). placebo has three operations: audit, trial and code. Borrowing from microservices, they are micro-agents: each is started by a request in the repository, works alone and pushes. Solve, judge and interpret are steps inside the trial operation: one model call each, with a form to fill. A step is called by its own operation, as any function is. Rule 1 is about operations. In placebo today both kinds sit side by side in one `ops/` folder, which is how the mix-up arose; the folder layout should show the two levels.
+
+**Status.** Being built in placebo on 18 December as a replacement for the special path, on the condition that it removes more code than it adds. Not yet shown to work.
 
 ## Rationale and alternatives
 
