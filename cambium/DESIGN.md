@@ -361,6 +361,25 @@ Self-repair changes the implementation so that an existing property holds. Self-
 
 **The next experiment.** Move one small case of the second into placebo. The missing prediction tables are the case, and they are being left unfixed for it: can the repository find the fault itself, state the property (what a script computed is shown whatever happens to the prose), and keep it, with nobody telling it where to look? That would count for more than another planted crash.
 
+## As built: what of the proposals above exists in placebo (19 December, 4:22 PM ET)
+
+The description of the running system has one home, in the repository it describes: [placebo's ARCHITECTURE.md](https://github.com/usurobor/placebo/blob/main/ARCHITECTURE.md). It follows the common practice for such a document: the whole in a paragraph, the parts and how each is asked, where a model is used, what guards the main line, where things are, and what is known to be weak. This section only says which of the proposals above have been built.
+
+| Proposal | State on 19 December |
+|---|---|
+| The model's reply is user input: a form, a check, a renderer | Built. Seven steps share one shape and one loop |
+| A model never computes | Built for trial reports: figures, verdicts and the title come from a script |
+| Git as the communication layer; operations never call each other | Built. Three operations: trial, audit, eng |
+| A failing test asks for a fix; a hook is the bus | Built, and used on real failures. One limit of three attempts, then a branch that stands |
+| Code written by an operation, from a request in git | Built as eng, with design, test and code. Two requests have landed with nobody writing code by hand |
+| Code < design > test: a disagreement goes back to the design | Built, and it happened once for real: the design found its own wording had misled the test |
+| One rule for all operations: restore what does not hold | Not built. A trial is asked by a line in a file, an audit by a line in another, eng by a commit on a branch |
+| A planner that turns a goal into trials | Not built |
+| A writing operation | Not built. People and assistants write the documents; the audit checks them |
+| A prune operation that proposes removals to eng | Not built. The code went from about 1,100 lines to about 5,150 in three days |
+| Replacing a test that pins how something is built, with independent acceptance | Not built. It is what the prune operation needs first |
+| The trail handed to a model as an asset | Done for eng's steps. Whether it changes anything is untested |
+
 ## Rationale and alternatives
 
 | Choice | Why | Alternative, and why not |
